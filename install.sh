@@ -89,9 +89,33 @@ install_arch() {
   # shellcheck disable=SC1091,SC2154
   deps="$(source ./PKGBUILD && printf '%s\n' "${depends[@]}" "${makedepends[@]}")"
 
-  echo "📦 Installing build tools and dependencies..."
+  # Only install what is missing, and never upgrade anything already
+  # installed: naming an installed package to pacman -S (even with --needed)
+  # upgrades it to the sync database's version, and on a system whose
+  # databases are newer than its packages that is a partial upgrade, which
+  # can break the desktop (e.g. Qt upgraded without the Plasma built for it).
+  local missing targets upgrades=""
   # shellcheck disable=SC2086
-  $SUDO pacman -S --needed --noconfirm base-devel $deps
+  missing="$(pacman -T base-devel $deps || true)"
+  if [ -n "$missing" ]; then
+    # shellcheck disable=SC2086
+    targets="$(pacman -Sp --print-format '%n' $missing)"
+    for pkg in $targets; do
+      if pacman -Qq "$pkg" >/dev/null 2>&1; then
+        upgrades="$upgrades $pkg"
+      fi
+    done
+    if [ -n "$upgrades" ]; then
+      echo "❌ Installing the dependencies would upgrade packages you already"
+      echo "   have:$upgrades"
+      echo "   Upgrading only some packages can break your system. Run a full"
+      echo "   update first (sudo pacman -Syu), reboot, then run this again."
+      exit 1
+    fi
+    echo "📦 Installing missing dependencies:" $missing
+    # shellcheck disable=SC2086
+    $SUDO pacman -S --noconfirm $missing
+  fi
 
   echo "🔨 Building Fake Flash Finder..."
   makepkg -f --noconfirm
