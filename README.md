@@ -10,16 +10,19 @@
 curl -sSL https://raw.githubusercontent.com/PandaWood/fake-flash-finder/main/install.sh | bash
 ```
 
-On Debian and Ubuntu it installs the `.deb`, and on Arch based distros (eg CachyOS/Manjaro) it builds the `PKGBUILD`. Either way it installs F3 too. Other distros, and manual install steps, are covered in [INSTALL](./INSTALL).
+On Debian distros installs the `.deb`, and on Arch distros it builds the `PKGBUILD`. These are the only 2 I can test on. Either way it installs **F3** as well. Other distros are covered in [INSTALL](./INSTALL).
+
+## Purpose
 
 Fake Flash Finder checks whether a USB drive or memory card holds as much as it says.
 
-Fake drives are cheap, and even sold in places like Amazon. The drive might report 64GB but only have 8GB (the firmware can be set to lie). But it's worse than that; it might do anything the scammer thought of to keep it secret... like silently lose any data after 8GB. You might only find this out after your files are gone. 
+Fake drives are cheap, and even sold in places like Amazon. The drive might report 64GB but only have 8GB (the firmware can be set to lie). But it's worse than that; it might do anything the scammer thought of to keep it secret... like silently discard any data after 8GB. You might only find this out after your files are gone. 
 
-See Tom's Hardware: [New Freeware Detects Fake USB Drives with Inflated Capacity](https://www.tomshardware.com/news/new-freeware-detects-fake-usb-drives-with-inflated-capacity).
+See the Tom's Hardware article on this subject: [New Freeware Detects Fake USB Drives with Inflated Capacity](https://www.tomshardware.com/news/new-freeware-detects-fake-usb-drives-with-inflated-capacity).
 
 ## Instructions
-Plug the drive in, pick it from the list, and the app will test the drive and tell you whether it's genuine and how much it really holds. If it's fake, the app helps make the drive safe to use.
+
+Plug the drive in, pick it from the list, and the app will test the drive and tell you whether it's genuine and how much data it holds. If it's fake, the app helps make the drive safe to use.
 
 <table>
   <tr>
@@ -39,7 +42,7 @@ Plug the drive in, pick it from the list, and the app will test the drive and te
 Fake Flash Finder is based on [F3 Qt](https://github.com/zwpwjwtz/f3-qt), with a new interface and a slightly safer way of running the tests.
 
 - **No need to run app as root** : `Fake Flash Finder` runs as you, and elevates only for the steps that need it ie direct access to the drive.
-- **Can't pick the wrong disk** : Instead of a file dialog onto `/dev`, you pick  from a list of USB drives and memory cards, which updates as you plug them in.
+- **Can't pick the wrong disk** : Pick from a list of USB drives and memory cards only, which updates as you plug them in.
   Internal disks are not listed - because I don't think you'd ever want that.
 - **Step-wise test** : 4 steps: drive, test, run and results. Choose a quick probe
   (minutes) or a full test.
@@ -48,15 +51,13 @@ Fake Flash Finder is based on [F3 Qt](https://github.com/zwpwjwtz/f3-qt), with a
 
 ## Under the Hood
 
-**Fake Flash Finder** is just a front end. The actual work (or drive testing) is done by
+**Fake Flash Finder** is just a front end or interface. The actual work (or drive testing) is done by
 [F3 (Fight Flash Fraud)](https://github.com/AltraMayor/f3) by Michel Machado.
 
 So there's not really any slop to worry about... just interface slop, as Claude helped me with a lot of the interface rewrite. 
 But it was Claude in "high thinking" effort, so it has to be good.
 
 The app runs F3's `f3probe`, `f3write`, `f3read` and `f3fix` as separate commands and turns their output into the results you see. 
-
-But `F3` must be installed separately. I won't bundle it because it's slightly safer this way.
 
 Fake Flash Finder is written in C++ and Qt Quick for Linux, and also uses the command `lsblk` to list drives, `udisksctl` to mount them, and `pkexec` for the password prompt. 
 
