@@ -1,0 +1,19 @@
+F3 probe 9.0
+Copyright (C) 2010 Digirati Internet LTDA.
+This is free software; see the source for copying conditions.
+
+WARNING: Probing normally takes from a few seconds to 15 minutes, but
+         it can take longer. Please be patient.
+
+Probe finished, recovering blocks... Done
+
+Good news: The device `/dev/sdc' is the real thing
+
+Device geometry:
+	         *Usable* size: 14.91 GB (31260672 blocks)
+	        Announced size: 14.91 GB (31260672 blocks)
+	                Module: 16.00 GB (2^34 Bytes)
+	Approximate cache size: 1.00 MB (2048 blocks), need-reset=no
+	   Physical block size: 512.00 Byte (2^9 Bytes)
+
+Probe time: 2'41"

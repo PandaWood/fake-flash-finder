@@ -1,0 +1,15 @@
+#!/bin/sh
+. "$(dirname "$0")/_progress.sh"
+printf 'F3 read 9.0\nCopyright (C) 2010 Digirati Internet LTDA.\nThis is free software; see the source for copying conditions.\n\n'
+echo "                  SECTORS      ok/corrupted/changed/overwritten"
+printf 'Validating file 1.h2w ... '
+progress "${FAKE_SECONDS:-8}" "41.20 MB/s"
+if [ "${FAKE_LOST:-0}" = 1 ]; then
+  echo "2097152/        0/      0/      0"
+  echo "Validating file 2.h2w ...       0/  2097152/      0/      0"
+  printf '\n  Data OK: 29.99 GB (62894080 sectors)\nData LOST: 29.99 GB (62894080 sectors)\n\t       Corrupted: 29.99 GB (62894080 sectors)\n\tSlightly changed: 0.00 Byte (0 sectors)\n\t     Overwritten: 0.00 Byte (0 sectors)\n'
+else
+  echo "2097152/        0/      0/      0"
+  printf '\n  Data OK: 59.98 GB (125788160 sectors)\nData LOST: 0.00 Byte (0 sectors)\n\t       Corrupted: 0.00 Byte (0 sectors)\n\tSlightly changed: 0.00 Byte (0 sectors)\n\t     Overwritten: 0.00 Byte (0 sectors)\n'
+fi
+echo "Average reading speed: 41.18 MB/s"

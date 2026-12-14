@@ -1,0 +1,72 @@
+Installing Fake Flash Finder
+============================
+
+Packages are provided for two families of Linux. Each one installs F3, udisks2
+and polkit as dependencies.
+
+Debian 13, Ubuntu 25.04 and later
+---------------------------------
+
+Download the .deb from the latest release, then:
+
+        sudo apt install ./fake-flash-finder_*.deb
+
+Ubuntu 24.04 and Linux Mint 22 are not supported: their Qt is too old.
+
+Arch, CachyOS, Manjaro, EndeavourOS
+-----------------------------------
+
+Download the PKGBUILD from the latest release into an empty folder, then:
+
+        makepkg -si
+
+
+Building a package yourself
+---------------------------
+
+From a checkout of this repository:
+
+        ./build.sh deb      # on Debian/Ubuntu, writes build/fake-flash-finder_<version>-1_<arch>.deb
+        ./build.sh arch     # on Arch/CachyOS, writes build/arch/fake-flash-finder-<version>-1-<arch>.pkg.tar.zst
+
+Both build the files as they are in your checkout, so you can test a package
+before making a release. The script prints the command that installs it.
+
+Build tools on Debian/Ubuntu:
+
+        sudo apt install g++ cmake dpkg-dev file qt6-base-dev qt6-declarative-dev \
+            qt6-declarative-dev-tools qt6-tools-dev qt6-l10n-tools
+
+On Arch, `makepkg -s` installs what it needs (cmake, qt6-tools).
+
+
+Building from source
+--------------------
+
+Needs CMake 3.21 or newer, a C++20 compiler and Qt 6.5 or newer (Core, Gui,
+Qml, Quick, Quick Controls 2, Linguist tools). At runtime it needs f3,
+util-linux (lsblk), udisks2 (udisksctl) and polkit (pkexec).
+
+        cmake -B build -DCMAKE_BUILD_TYPE=Release
+        cmake --build build
+        ./build/fake-flash-finder
+
+Do not run it as root: it asks for administrator access itself when a step
+needs it. `sudo cmake --install build` installs it under /usr/local.
+
+
+Development
+-----------
+
+        ctest --test-dir build      # parser and drive-filter tests
+
+        # Run the UI against fake tools (no real drive or root needed):
+        F3QT_TOOL_DIR=$PWD/tests/fake-tools ./build/fake-flash-finder
+
+        # Render every screen to PNGs (light, then dark):
+        QT_QPA_PLATFORM=offscreen ./build/f3qt_screenshots /tmp/shots
+        QT_QPA_PLATFORM=offscreen ./build/f3qt_screenshots /tmp/shots dark
+
+Releases: set the version in CMakeLists.txt, then push a tag `v<version>`.
+GitHub Actions builds the .deb on Debian 13 and attaches it, together with a
+PKGBUILD that points at the tagged source, to a GitHub release.

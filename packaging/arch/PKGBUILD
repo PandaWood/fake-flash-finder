@@ -1,0 +1,30 @@
+# Maintainer: Peter van der Woude <pandawoude@gmail.com>
+
+pkgname=fake-flash-finder
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Check whether a USB drive or memory card is fake'
+arch=('x86_64')
+url='https://github.com/PandaWood/fake-flash-finder'
+license=('GPL-3.0-or-later')
+depends=('qt6-base' 'qt6-declarative' 'f3' 'udisks2' 'polkit' 'util-linux'
+         'hicolor-icon-theme')
+makedepends=('cmake' 'qt6-tools')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+# Replaced with the real checksum by .github/workflows/release.yml when a
+# release is made. SKIP in the repo, so that `./build.sh arch` can build from a
+# local checkout before any tag exists.
+sha256sums=('SKIP')
+
+build() {
+  cmake -B build -S "$pkgname-$pkgver" \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DF3QT_BUILD_TESTS=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

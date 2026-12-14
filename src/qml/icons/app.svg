@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Fake Flash Finder: a USB drive that is only partly real. The solid part
+       is the capacity that works; the dashed outline is what it only claims. -->
+  <g transform="translate(64 64) rotate(-45)">
+    <!-- Claimed but missing -->
+    <path d="M-2 -23H-51a7 7 0 0 0-7 7v32a7 7 0 0 0 7 7H-2"
+          fill="#e8730c" fill-opacity="0.16"
+          stroke="#e8730c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"
+          stroke-dasharray="7 6.5"/>
+    <!-- Connector -->
+    <rect x="30" y="-14.5" width="28" height="29" rx="3" fill="#e3e7ee" stroke="#8d96a6" stroke-width="2.5"/>
+    <rect x="40" y="-8.5" width="10" height="5.5" rx="1" fill="#5b6271"/>
+    <rect x="40" y="3" width="10" height="5.5" rx="1" fill="#5b6271"/>
+    <!-- Really there -->
+    <path d="M-4 -23H27a7 7 0 0 1 7 7v32a7 7 0 0 1-7 7H-4z" fill="#2f62d8"/>
+    <path d="M-4 -23H27a7 7 0 0 1 7 7H-4z" fill="#ffffff" fill-opacity="0.2"/>
+    <path d="M-4 15H34v1a7 7 0 0 1-7 7H-4z" fill="#1d47ad" fill-opacity="0.55"/>
+  </g>
+</svg>
