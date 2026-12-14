@@ -78,15 +78,26 @@ install_debian() {
 }
 
 install_arch() {
-  echo "📦 Installing build tools..."
-  $SUDO pacman -S --needed --noconfirm base-devel
-
   echo "📥 Downloading PKGBUILD from the latest release..."
   curl -sSL --fail "${DOWNLOAD}/PKGBUILD" -o "${TEMP_DIR}/PKGBUILD"
-
-  echo "🔨 Building and installing Fake Flash Finder..."
   cd "$TEMP_DIR"
-  makepkg -si --noconfirm
+
+  # Install the dependencies and the built package with pacman ourselves
+  # rather than with makepkg -si: makepkg runs `sudo -k pacman`, which ignores
+  # the cached password and asks for it again at each step.
+  local deps
+  # shellcheck disable=SC1091,SC2154
+  deps="$(source ./PKGBUILD && printf '%s\n' "${depends[@]}" "${makedepends[@]}")"
+
+  echo "📦 Installing build tools and dependencies..."
+  # shellcheck disable=SC2086
+  $SUDO pacman -S --needed --noconfirm base-devel $deps
+
+  echo "🔨 Building Fake Flash Finder..."
+  makepkg -f --noconfirm
+
+  echo "📦 Installing Fake Flash Finder..."
+  $SUDO pacman -U --noconfirm ./*.pkg.tar.zst
 }
 
 FAMILY="$(detect_family)"
