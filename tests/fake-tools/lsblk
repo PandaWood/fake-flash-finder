@@ -1,0 +1,17 @@
+#!/bin/sh
+# Fake lsblk: one internal SATA disk (must be hidden) and one USB stick.
+root="${FAKE_ROOT:-${XDG_RUNTIME_DIR:-/tmp}/f3qt-fake}"
+mp=null
+[ -f "$root/mounted" ] && mp="\"$root/mnt\""
+usb=""
+if [ "${FAKE_DRIVES:-1}" != 0 ]; then
+usb=',{"name":"sdz","path":"/dev/sdz","type":"disk","size":64424509440,"vendor":"SanDisk ","model":"Ultra Flair","serial":"FAKE0001","tran":"usb","rm":true,"hotplug":true,"ro":false,"fstype":null,"label":null,"mountpoints":[null],
+ "children":[{"name":"sdz1","path":"/dev/sdz1","type":"part","size":64423460864,"fstype":"exfat","label":"FLAIR64","mountpoints":['"$mp"']}]}'
+fi
+cat <<JSON
+{"blockdevices":[
+ {"name":"sda","path":"/dev/sda","type":"disk","size":256060514304,"vendor":"ATA","model":"Internal SSD","serial":"X","tran":"sata","rm":false,"hotplug":false,"ro":false,"fstype":null,"label":null,"mountpoints":[null],
+  "children":[{"name":"sda1","path":"/dev/sda1","type":"part","size":256059465728,"fstype":"ext4","label":null,"mountpoints":["/"]}]}
+ $usb
+]}
+JSON

@@ -1,0 +1,20 @@
+#!/bin/sh
+[ "$1" = --version ] && { echo "F3 Probe 9.0"; exit 0; }
+for dev; do :; done
+printf 'F3 probe 9.0\nCopyright (C) 2010 Digirati Internet LTDA.\nThis is free software; see the source for copying conditions.\n\n'
+printf 'WARNING: Probing normally takes from a few seconds to 15 minutes, but\n         it can take longer. Please be patient.\n\n'
+sleep "${FAKE_SECONDS:-8}"
+printf 'Probe finished, recovering blocks... Done\n\n'
+case "${FAKE_VERDICT:-counterfeit}" in
+genuine)
+  echo "Good news: The device \`$dev' is the real thing"
+  usable="60.00 GB (125829120 blocks)"; code=0 ;;
+damaged)
+  echo "Bad news: The device \`$dev' is damaged"
+  usable="0.00 Byte (0 blocks)"; code=101 ;;
+*)
+  printf 'Bad news: The device `%s'"'"' is a counterfeit of type limbo\n\nYou can "fix" this device using the following command:\nf3fix --last-sec=16477878 %s\n' "$dev" "$dev"
+  usable="7.86 GB (16477879 blocks)"; code=102 ;;
+esac
+printf '\nDevice geometry:\n\t         *Usable* size: %s\n\t        Announced size: 60.00 GB (125829120 blocks)\n\t                Module: 64.00 GB (2^36 Bytes)\n\tApproximate cache size: 0.00 Byte (0 blocks), need-reset=no\n\t   Physical block size: 512.00 Byte (2^9 Bytes)\n\nProbe time: 1'"'"'13"\n' "$usable"
+exit $code

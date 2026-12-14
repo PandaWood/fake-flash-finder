@@ -1,0 +1,5 @@
+#!/bin/sh
+for dev; do :; done
+printf 'F3 fix 9.0\nCopyright (C) 2010 Digirati Internet LTDA.\nThis is free software; see the source for copying conditions.\n\n'
+sleep 2
+echo "Drive \`$dev' was successfully fixed"

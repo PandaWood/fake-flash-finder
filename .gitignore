@@ -1,0 +1,9 @@
+/build*/
+*.user
+*.qm
+
+# AI assistant files
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md

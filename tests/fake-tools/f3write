@@ -1,0 +1,12 @@
+#!/bin/sh
+[ "$1" = --version ] && { echo "F3 Write 9.0"; exit 0; }
+. "$(dirname "$0")/_progress.sh"
+for last; do :; done
+printf 'F3 write 9.0\nCopyright (C) 2010 Digirati Internet LTDA.\nThis is free software; see the source for copying conditions.\n\n'
+echo "Free space: 59.98 GB"
+printf 'Creating file 1.h2w ... '
+progress "${FAKE_SECONDS:-8}" "18.40 MB/s"
+: > "$last/1.h2w"; : > "$last/2.h2w"
+echo "OK!"
+echo "Free space: 0.00 Byte"
+echo "Average writing speed: 18.37 MB/s"

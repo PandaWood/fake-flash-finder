@@ -1,0 +1,16 @@
+{
+   "blockdevices": [
+      {"name":"loop0","path":"/dev/loop0","type":"loop","size":4096,"vendor":null,"model":null,"serial":null,"tran":null,"rm":false,"hotplug":false,"ro":true,"fstype":"squashfs","label":null,"mountpoints":["/snap/bare/5"]},
+      {"name":"sda","path":"/dev/sda","type":"disk","size":240057409536,"vendor":"ATA     ","model":"Patriot Burst Elite 240GB","serial":"X1","tran":"sata","rm":false,"hotplug":true,"ro":false,"fstype":null,"label":null,"mountpoints":[null],
+         "children":[{"name":"sda1","path":"/dev/sda1","type":"part","size":240056360960,"fstype":"crypto_LUKS","label":null,"mountpoints":[null]}]},
+      {"name":"sdc","path":"/dev/sdc","type":"disk","size":16106127360,"vendor":"SanDisk ","model":"Ultra_Fit","serial":"4C53","tran":"usb","rm":true,"hotplug":true,"ro":false,"fstype":null,"label":null,"mountpoints":[null],
+         "children":[{"name":"sdc1","path":"/dev/sdc1","type":"part","size":16105078784,"fstype":"vfat","label":"STICK","mountpoints":["/media/user/STICK"]}]},
+      {"name":"sdd","path":"/dev/sdd","type":"disk","size":0,"vendor":"Generic ","model":"Card Reader","serial":null,"tran":"usb","rm":true,"hotplug":true,"ro":false,"fstype":null,"label":null,"mountpoints":[null]},
+      {"name":"sde","path":"/dev/sde","type":"disk","size":8053063680,"vendor":"Generic ","model":"Flash Disk","serial":null,"tran":"usb","rm":true,"hotplug":true,"ro":false,"fstype":"exfat","label":"RAW","mountpoints":[null]},
+      {"name":"mmcblk9","path":"/dev/mmcblk9","type":"disk","size":31914983424,"vendor":null,"model":null,"serial":"0x1234","tran":null,"rm":false,"hotplug":false,"ro":false,"fstype":null,"label":null,"mountpoints":[null],
+         "children":[{"name":"mmcblk9p1","path":"/dev/mmcblk9p1","type":"part","size":31913934848,"fstype":"ext4","label":null,"mountpoints":[null]}]},
+      {"name":"sdf","path":"/dev/sdf","type":"disk","size":64023257088,"vendor":"Samsung ","model":"Flash Drive","serial":null,"tran":"usb","rm":true,"hotplug":true,"ro":false,"fstype":null,"label":null,"mountpoints":[null],
+         "children":[{"name":"sdf1","path":"/dev/sdf1","type":"part","size":64022208512,"fstype":"ext4","label":null,"mountpoints":["/"]}]},
+      {"name":"zram0","path":"/dev/zram0","type":"disk","size":8589934592,"vendor":null,"model":null,"serial":null,"tran":null,"rm":false,"hotplug":false,"ro":false,"fstype":"swap","label":null,"mountpoints":["[SWAP]"]}
+   ]
+}

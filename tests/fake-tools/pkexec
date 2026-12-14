@@ -1,0 +1,3 @@
+#!/bin/sh
+[ "${FAKE_PKEXEC_DENY:-0}" = 1 ] && { echo "Error executing command as another user: Not authorized" >&2; exit 126; }
+exec "$@"
