@@ -4,6 +4,14 @@
 
 ![Fake Flash Finder: choosing a drive to test](./img/1-drive.png)
 
+## Install
+
+```bash
+curl -sSL https://raw.githubusercontent.com/PandaWood/fake-flash-finder/main/install.sh | bash
+```
+
+On Debian and Ubuntu it installs the `.deb`, and on Arch based distros (eg CachyOS/Manjaro) it builds the `PKGBUILD`. Either way it installs F3 too. Other distros, and manual install steps, are covered in [INSTALL](./INSTALL).
+
 Fake Flash Finder checks whether a USB drive or memory card holds as much as it says.
 
 Fake drives are cheap, and even sold in places like Amazon. The drive might report 64GB but only have 8GB (the firmware can be set to lie). But it's worse than that; it might do anything the scammer thought of to keep it secret... like silently lose any data after 8GB. You might only find this out after your files are gone. 
@@ -40,11 +48,11 @@ Fake Flash Finder is based on [F3 Qt](https://github.com/zwpwjwtz/f3-qt), with a
 
 ## Under the Hood
 
-Fake Flash Finder is only a front end. The actual work (or drive testing) is done by
+**Fake Flash Finder** is just a front end. The actual work (or drive testing) is done by
 [F3 (Fight Flash Fraud)](https://github.com/AltraMayor/f3) by Michel Machado.
 
 So there's not really any slop to worry about... just interface slop, as Claude helped me with a lot of the interface rewrite. 
-But it was Claude in "high thinking" effort, so it has be good.
+But it was Claude in "high thinking" effort, so it has to be good.
 
 The app runs F3's `f3probe`, `f3write`, `f3read` and `f3fix` as separate commands and turns their output into the results you see. 
 

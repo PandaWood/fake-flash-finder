@@ -4,6 +4,13 @@ Installing Fake Flash Finder
 Packages are provided for two families of Linux. Each one installs F3, udisks2
 and polkit as dependencies.
 
+The quickest way is the install script, which picks the right package for your
+distro. Run it as your normal user, not with sudo:
+
+        curl -sSL https://raw.githubusercontent.com/PandaWood/fake-flash-finder/main/install.sh | bash
+
+Or install a package by hand:
+
 Debian 13, Ubuntu 25.04 and later
 ---------------------------------
 
