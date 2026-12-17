@@ -11,6 +11,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 #include <memory>
+#include <unistd.h>
 
 class TestF3Controller : public QObject
 {
@@ -174,6 +175,8 @@ private slots:
 
     void probeDismissedPasswordIsCancelled()
     {
+        if (::geteuid() == 0)
+            QSKIP("Running as root: the controller doesn't use pkexec, so there is no prompt to dismiss.");
         qputenv("FAKE_PKEXEC_DENY", "1");
         F3Controller c;
         c.startProbe(fakeDrive(), false, false);
