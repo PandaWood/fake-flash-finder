@@ -41,30 +41,30 @@ Plug the drive in, pick it from the list, and the app will test the drive and te
 
 Fake Flash Finder is based on [F3 Qt](https://github.com/zwpwjwtz/f3-qt), with a new interface and a slightly safer way of running the tests.
 
-- **No need to run app as root** : `Fake Flash Finder` runs as you, and elevates only for the steps that need it ie direct access to the drive.
-- **Can't pick the wrong disk** : Pick from a list of USB drives and memory cards only, which updates as you plug them in.
-  Internal disks are not listed - because I don't think you'd ever want that.
-- **Step-wise test** : 4 steps: drive, test, run and results. Choose a quick probe
-  (minutes) or a full test.
-- **Clear results** Claimed and actual capacity side by side, and a report to copy and send to the seller as proof. Tell him you used `Fake Flash Finder` - he probably won't care.
-- **Fits your desktop** Light and dark themes and a layout that scales with your system font. This was the main reason I started this project, to be honest, as my font sizes in KDE are all carefully configured and the original app was hard-coded to ignore all of it.
+- **No need to run app as root** : `Fake Flash Finder` runs as you, and elevates only for the steps that need it ie direct access to the drive
+- **Can't pick the wrong disk** : Pick from a list of USB drives and memory cards only, which updates as you plug them in
+- **Step-wise test** : 4 steps: drive, test, run and results. Choose a quick probe (minutes) or a full test
+- **Clear results** Claimed and actual capacity side by side, and a report to copy and send to the seller as proof. Tell him you used `Fake Flash Finder` - he probably won't care
+- **Fits your desktop** Light and dark themes and a layout that scales with your system font. This was the main reason I started this project, to be honest, as my font sizes in KDE are all carefully configured and the original app was hard-coded to ignore all of it
 
 ## Under the Hood
 
-**Fake Flash Finder** is just a front end or interface. The actual work (or drive testing) is done by
-[F3 (Fight Flash Fraud)](https://github.com/AltraMayor/f3) by Michel Machado.
+**Fake Flash Finder** is basically a front end or interface. The actual work (or drive testing) is done by the 
+[F3 library](https://github.com/AltraMayor/f3) by Michel Machado.
 
-So there's not really any slop to worry about... just interface slop, as Claude helped me with a lot of the interface rewrite. 
-But it was Claude in "high thinking" effort, so it has to be good.
+What I rewrote (AI helped) is QML and C++ that combine to do things like picking the drive, mounting drives and making sense of the F3 output. I also added tests which run against fake versions of the F3 tools.
 
-The app runs F3's `f3probe`, `f3write`, `f3read` and `f3fix` as separate commands and turns their output into the results you see. 
+The app runs the F3 tools: `f3probe`, `f3write`, `f3read` and `f3fix` as commands and turns their output into the results you see. There's a risk that if F3 is updated and changes the output, this app will have to be updated to match, but it's a compromise that I think is justifiable.
 
-Fake Flash Finder is written in C++ and Qt Quick for Linux, and also uses the command `lsblk` to list drives, `udisksctl` to mount them, and `pkexec` for the password prompt. 
+Fake Flash Finder is written in C++ and Qt Quick for Linux.
+
+PS it also uses the command `lsblk` to list drives, `udisksctl` to mount them, and `pkexec` for the password prompt. 
 
 Build instructions are in [INSTALL](./INSTALL).
 
 ## Credit
-This interface was a rewrite based on `F3 Qt` by Tianze Wang. Licensed under the GNU GPLv3, see [LICENSE](./LICENSE). 
+This interface was a rewrite based on `F3 Qt` by Tianze Wang. 
+Licensed under the GNU GPLv3, see [LICENSE](./LICENSE). 
 
-## PS Backup anyway
-But still, back up anything super important before testing a drive.
+## PPS Backup anyway
+Still, back up anything super important before testing a drive.
