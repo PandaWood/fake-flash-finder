@@ -18,7 +18,8 @@
 #include <QTimer>
 #include <QVariantMap>
 #include <QtQml/qqmlregistration.h>
-#include <functional>
+
+#include "drivemodel.h"
 
 class F3Controller : public QObject
 {
@@ -78,18 +79,19 @@ public:
     QString f3Version() const { return m_f3Version; }
     QString appVersion() const;
 
-    // Full test: fill free space with f3write, verify with f3read.
-    // `partition` is a partition (/dev/sdX1). If `mountPoint` is empty, it is
-    // mounted with udisksctl first, and unmounted again afterwards.
-    Q_INVOKABLE void startFullTest(const QString &partition, const QString &mountPoint,
-                                   bool useCachedFiles, bool keepTestFiles);
+    // `drive` is a DriveModel entry (DriveModel::get()).
 
-    // Quick probe of a whole disk (/dev/sdX) with f3probe. Mounted partitions
-    // listed in `mountedPartitions` are unmounted first.
-    Q_INVOKABLE void startProbe(const QString &device, const QStringList &mountedPartitions,
-                                bool minMemory, bool destructive);
+    // Full test: fill free space with f3write, verify with f3read. Runs on the
+    // drive's volume; if it isn't mounted, it is mounted with udisksctl first
+    // and unmounted again afterwards.
+    Q_INVOKABLE void startFullTest(const QVariantMap &drive, bool useCachedFiles, bool keepTestFiles);
+
+    // Quick probe of the whole disk with f3probe. Its mounted partitions are
+    // unmounted first. Refuses to run if the drive is no longer the one chosen.
+    Q_INVOKABLE void startProbe(const QVariantMap &drive, bool minMemory, bool destructive);
 
     // Runs f3fix with the last good sector reported by the previous probe.
+    // Refuses to run if the drive is no longer the one that was probed.
     Q_INVOKABLE void startFix();
 
     Q_INVOKABLE void cancel();
@@ -110,30 +112,64 @@ signals:
     void toolsChanged();
 
 private:
-    using Continuation = std::function<void(int exitCode, bool crashed, const QString &output)>;
+    // How a tool run ended, as handed to the step's handler.
+    struct StepResult
+    {
+        int exitCode = 0;
+        bool crashed = false;
+        QString output;     // with backspaces applied
+    };
+    using StepHandler = void (F3Controller::*)(const StepResult &);
+
+    // How a whole run ends. Every run ends through end(), exactly once.
+    struct Outcome
+    {
+        State state = Finished;
+        QString errorTitle;
+        QString errorDetail;
+        QVariantMap result;
+    };
 
     void begin(const QString &target, int stepCount);
+    // Runs one tool and calls `onDone` when it exits.
     void runStep(Stage stage, const QString &tool, const QStringList &args, bool elevated,
-                 Continuation next);
+                 StepHandler onDone);
     void setStage(Stage stage);
     void setState(State state);
     void setProgress(double progress, const QString &speed = QString(), const QString &eta = QString());
     void appendLog(const QString &text);
+
     void fail(const QString &title, const QString &detail);
     // Ends the run as Cancelled (nothing was done to the drive), with an explanation.
     void cancelWith(const QString &title, const QString &detail);
     void finish(const QVariantMap &result);
-    void cleanupAfterFullTest(std::function<void()> then);
+    // Ends the run. A full test first removes its test files and unmounts.
+    void end(const Outcome &outcome);
+    void apply(const Outcome &outcome);
 
+    // Full test, in order.
+    void onMounted(const StepResult &r);
     void fullTestWrite();
+    void onWriteFinished(const StepResult &r);
     void fullTestRead();
-    void onProbeFinished(int exitCode, bool crashed, const QString &output);
+    void onReadFinished(const StepResult &r);
+    void onCleanupUnmounted(const StepResult &r);
+    QStringList testFiles() const;
+    int removeTestFiles();       // returns how many were removed
+
+    // Probe and fix, in order.
+    void unmountNextOrProbe();
+    void onPartitionUnmounted(const StepResult &r);
+    void onProbeFinished(const StepResult &r);
+    void onFixFinished(const StepResult &r);
+    // Checks that `path` still holds `expected`; ends the run if not.
+    bool confirmDrive(const QString &path, const Drive &expected);
 
     QString toolPath(const QString &name) const;
     bool explainCommonError(int exitCode, const QString &output);
 
     QProcess m_proc;
-    Continuation m_next;
+    StepHandler m_onDone = nullptr;
     QString m_stageOutput;
     QTimer m_ticker;
     QElapsedTimer m_clock;
@@ -153,15 +189,25 @@ private:
     QString m_errorTitle;
     QString m_errorDetail;
 
-    // Full test bookkeeping
+    QString m_mode;              // "full", "probe", "fix"
     QString m_device;            // block device under test
+
+    // Full test bookkeeping
     QString m_mountPoint;
+    qint64 m_driveBytes = -1;    // size of the whole drive, to judge how much was tested
     bool m_weMounted = false;
     bool m_keepTestFiles = false;
     bool m_useCached = false;
+    enum class Cleanup { None, Pending, Running };
+    Cleanup m_cleanup = Cleanup::None;  // Pending from the start of a full test until it ends
+    Outcome m_outcome;                  // the full test's outcome, held while cleanup runs
     QString m_writeOutput;
-    QString m_readOutput;
-    QString m_mode;              // "full", "probe", "fix"
+
+    // Probe and fix bookkeeping
+    QStringList m_toUnmount;
+    QStringList m_probeArgs;     // f3probe arguments, for after the unmounts
+    Drive m_probedDrive;         // what was at m_device when it was probed
+    QVariantMap m_probeResult;   // the probe's result, kept for the fix
     qint64 m_lastSector = -1;    // from the last probe, for f3fix
 
     bool m_hasF3 = false;

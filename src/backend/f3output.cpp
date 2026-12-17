@@ -167,6 +167,12 @@ FullTestResult parseFullTest(const QString &writeOutput, const QString &readOutp
     return r;
 }
 
+bool isTestFileName(const QString &fileName)
+{
+    static const QRegularExpression re(QStringLiteral(R"(^\d+\.h2w$)"));
+    return re.match(fileName).hasMatch();
+}
+
 double parseVersion(const QString &output)
 {
     static const QRegularExpression re(QStringLiteral(R"(F3 \w+ (\d+(?:\.\d+)?))"));

@@ -11,6 +11,7 @@
 #include <QTimer>
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
+#include <optional>
 
 struct Drive
 {
@@ -33,6 +34,9 @@ struct Drive
 
     bool operator==(const Drive &o) const = default;
 };
+
+// True if both describe the same physical drive (ignoring mounts and labels).
+bool sameHardware(const Drive &a, const Drive &b);
 
 class DriveModel : public QAbstractListModel
 {
@@ -77,6 +81,10 @@ public:
 
     // Parses `lsblk -J -b -o ...` output. Public for unit tests.
     static QList<Drive> parseLsblk(const QByteArray &json);
+
+    // Asks lsblk about the drive at `path` right now, with the same filter as
+    // the list. Empty if it is gone or no longer a drive the app may test.
+    static std::optional<Drive> lookup(const QString &path);
 
 signals:
     void countChanged();

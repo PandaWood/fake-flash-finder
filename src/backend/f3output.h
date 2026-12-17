@@ -70,6 +70,9 @@ struct FullTestResult
 // Parses the combined output of f3write followed by f3read.
 FullTestResult parseFullTest(const QString &writeOutput, const QString &readOutput);
 
+// True for the names f3write gives its test files: 1.h2w, 2.h2w, ...
+bool isTestFileName(const QString &fileName);
+
 // Extracts the version from "F3 probe 9.0" style headers. Returns 0 if absent.
 double parseVersion(const QString &output);
 

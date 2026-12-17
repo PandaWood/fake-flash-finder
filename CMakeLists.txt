@@ -104,6 +104,15 @@ if(F3QT_BUILD_TESTS)
     target_compile_definitions(tst_f3output PRIVATE FIXTURE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures")
     add_test(NAME tst_f3output COMMAND tst_f3output)
 
+    # Whole runs through the controller, with the fake tools.
+    add_executable(tst_f3controller tests/tst_f3controller.cpp
+        src/backend/f3controller.cpp src/backend/f3controller.h
+        src/backend/drivemodel.cpp src/backend/drivemodel.h)
+    target_link_libraries(tst_f3controller PRIVATE f3qt_backend Qt6::Gui Qt6::Test Qt6::QmlIntegration)
+    target_compile_definitions(tst_f3controller PRIVATE
+        FAKE_TOOLS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/fake-tools")
+    add_test(NAME tst_f3controller COMMAND tst_f3controller)
+
     # Renders every screen with fake tools into PNGs (for design review).
     qt_add_executable(f3qt_screenshots tests/screenshots.cpp)
     target_link_libraries(f3qt_screenshots PRIVATE f3qt_uiplugin f3qt_ui Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2)

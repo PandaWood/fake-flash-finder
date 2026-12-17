@@ -29,9 +29,17 @@ ApplicationWindow {
     }
 
 
+    // Set by "Stop and quit": the app quits once the test has stopped and
+    // cleaned up after itself.
+    property bool quitWhenStopped: false
+
     F3Controller {
         id: f3
         onStateChanged: {
+            if (window.quitWhenStopped && f3.state !== F3Controller.Running) {
+                Qt.quit();
+                return;
+            }
             if (f3.state === F3Controller.Running)
                 window.page = Main.Page.Progress;
             else if (f3.state !== F3Controller.Idle)
@@ -54,6 +62,8 @@ ApplicationWindow {
         if (f3.state !== F3Controller.Running)
             return;
         close.accepted = false;
+        if (window.quitWhenStopped)
+            return;     // already stopping; quits by itself
         if (f3.cancellable)
             quitDialog.open();
         else
@@ -67,8 +77,12 @@ ApplicationWindow {
         confirmText: qsTr("Stop and quit")
         danger: true
         onAccepted: {
+            if (f3.state !== F3Controller.Running) {
+                Qt.quit();      // finished while the dialog was open
+                return;
+            }
+            window.quitWhenStopped = true;
             f3.cancel();
-            Qt.callLater(Qt.quit);
         }
     }
 

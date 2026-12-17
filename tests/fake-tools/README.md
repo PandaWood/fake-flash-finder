@@ -17,4 +17,5 @@ Environment knobs (all optional):
 | `FAKE_LOST`         | `1` makes f3read report lost data                              |
 | `FAKE_SECONDS`      | Duration of each simulated step, default `8`                   |
 | `FAKE_PKEXEC_DENY`  | `1` simulates dismissing the password prompt                   |
+| `FAKE_SERIAL`       | Serial number of the fake USB drive, default `FAKE0001`; change it to simulate swapping the drive |
 | `FAKE_ROOT`         | Where the fake mount point lives, default `$XDG_RUNTIME_DIR/f3qt-fake` |

@@ -26,7 +26,7 @@ Item {
         if (failed) return "error";
         if (cancelled) return "neutral";
         if (kind === "fix") return "fixed";
-        if (verdict === "genuine") return "good";
+        if (verdict === "genuine" || verdict === "verified") return "good";
         if (verdict === "counterfeit" || verdict === "damaged") return "bad";
         return "neutral";
     }
@@ -49,6 +49,7 @@ Item {
         if (cancelled) return controller.errorTitle !== "" ? controller.errorTitle : qsTr("Test stopped");
         if (kind === "fix") return qsTr("Drive fixed");
         if (verdict === "genuine") return qsTr("This drive is genuine");
+        if (verdict === "verified") return qsTr("All tested data verified");
         if (verdict === "counterfeit")
             return kind === "full" ? qsTr("Data was lost") : qsTr("This drive is fake");
         if (verdict === "damaged") return qsTr("This drive is damaged");
@@ -63,6 +64,13 @@ Item {
         if (kind === "full") {
             if (verdict === "genuine")
                 return qsTr("All %1 of test data was written and read back intact.").arg(r.testedText ?? "");
+            // Only part of the drive was free (or reused test files covered only part of it).
+            if (verdict === "verified")
+                return (r.untestedText ?? "") !== ""
+                       ? qsTr("All %1 of test data was written and read back intact. The other %2 of the drive "
+                              + "wasn't tested, so it isn't confirmed genuine.").arg(r.testedText ?? "").arg(r.untestedText)
+                       : qsTr("All %1 of test data was written and read back intact. The rest of the drive "
+                              + "wasn't tested.").arg(r.testedText ?? "");
             return qsTr("%1 of the %2 written didn't read back correctly. Don't trust it with important files.")
                    .arg(r.lostText ?? "").arg(r.testedText ?? "");
         }

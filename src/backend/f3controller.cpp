@@ -11,8 +11,8 @@
 #include <QLocale>
 #include <QStandardPaths>
 #include <cerrno>
-#include <memory>
 #include <unistd.h>
+#include <utility>
 
 using namespace F3Output;
 
@@ -26,6 +26,82 @@ constexpr int kPkexecDismissed = 126;
 constexpr int kPkexecNotAuthorized = 127;
 // f3probe returns 100 + fake type when the drive is not genuine.
 constexpr int kProbeResultBase = 100;
+// A full test that verified less than this share of the drive found nothing
+// wrong, but can't call the whole drive genuine.
+constexpr double kGenuineCoverage = 0.9;
+
+// The parts of a DriveModel entry that identify the hardware.
+Drive driveFromMap(const QVariantMap &map)
+{
+    Drive d;
+    d.path = map.value(QStringLiteral("path")).toString();
+    d.name = map.value(QStringLiteral("name")).toString();
+    d.vendor = map.value(QStringLiteral("vendor")).toString();
+    d.model = map.value(QStringLiteral("model")).toString();
+    d.serial = map.value(QStringLiteral("serial")).toString();
+    d.sizeBytes = map.value(QStringLiteral("sizeBytes")).toLongLong();
+    return d;
+}
+
+QVariantMap fullTestResultMap(const FullTestResult &r, const QString &target, qint64 driveBytes)
+{
+    const qint64 sector = 512;
+    const qint64 ok = r.okSectors * sector;
+    const qint64 lost = r.lostSectors * sector;
+    const qint64 tested = ok + lost;
+    const bool coversDrive = driveBytes > 0 && tested >= kGenuineCoverage * double(driveBytes);
+    QVariantMap res;
+    res[QStringLiteral("kind")] = QStringLiteral("full");
+    res[QStringLiteral("verdict")] = lost > 0     ? QStringLiteral("counterfeit")
+                                     : coversDrive ? QStringLiteral("genuine")
+                                                   : QStringLiteral("verified");
+    res[QStringLiteral("target")] = target;
+    res[QStringLiteral("okBytes")] = double(ok);
+    res[QStringLiteral("lostBytes")] = double(lost);
+    res[QStringLiteral("testedBytes")] = double(tested);
+    res[QStringLiteral("okText")] = formatBytes(ok);
+    res[QStringLiteral("lostText")] = formatBytes(lost);
+    res[QStringLiteral("testedText")] = formatBytes(tested);
+    res[QStringLiteral("untestedText")] = driveBytes > tested ? formatBytes(driveBytes - tested) : QString();
+    res[QStringLiteral("usableRatio")] = double(ok) / double(tested);
+    res[QStringLiteral("corruptedText")] = formatBytes(r.corruptedSectors * sector);
+    res[QStringLiteral("changedText")] = formatBytes(r.changedSectors * sector);
+    res[QStringLiteral("overwrittenText")] = formatBytes(r.overwrittenSectors * sector);
+    res[QStringLiteral("writeSpeed")] = r.writeSpeed;
+    res[QStringLiteral("readSpeed")] = r.readSpeed;
+    res[QStringLiteral("warnings")] = r.warnings;
+    res[QStringLiteral("canFix")] = false;
+    return res;
+}
+
+QVariantMap probeResultMap(const ProbeResult &r, const QString &target, bool canFix)
+{
+    QVariantMap res;
+    res[QStringLiteral("kind")] = QStringLiteral("probe");
+    res[QStringLiteral("target")] = target;
+    switch (r.verdict) {
+    case ProbeResult::Genuine: res[QStringLiteral("verdict")] = QStringLiteral("genuine"); break;
+    case ProbeResult::Counterfeit: res[QStringLiteral("verdict")] = QStringLiteral("counterfeit"); break;
+    case ProbeResult::Damaged: res[QStringLiteral("verdict")] = QStringLiteral("damaged"); break;
+    default: res[QStringLiteral("verdict")] = QStringLiteral("unknown"); break;
+    }
+    res[QStringLiteral("fakeType")] = r.fakeType;
+    res[QStringLiteral("usableBytes")] = double(r.usableBytes);
+    res[QStringLiteral("announcedBytes")] = double(r.announcedBytes);
+    res[QStringLiteral("usableText")] = formatBytes(r.usableBytes);
+    res[QStringLiteral("announcedText")] = formatBytes(r.announcedBytes);
+    res[QStringLiteral("missingText")] = (r.usableBytes >= 0 && r.announcedBytes > r.usableBytes)
+                                             ? formatBytes(r.announcedBytes - r.usableBytes) : QString();
+    res[QStringLiteral("usableRatio")] = (r.usableBytes >= 0 && r.announcedBytes > 0)
+                                             ? double(r.usableBytes) / double(r.announcedBytes) : -1.0;
+    res[QStringLiteral("blockSizeText")] = r.blockSize > 0 ? F3Controller::tr("%1 bytes").arg(r.blockSize)
+                                                           : QString();
+    res[QStringLiteral("moduleSize")] = r.moduleSize;
+    res[QStringLiteral("cacheSize")] = r.cacheSize;
+    res[QStringLiteral("probeTime")] = r.probeTime;
+    res[QStringLiteral("canFix")] = canFix;
+    return res;
+}
 }
 
 F3Controller::F3Controller(QObject *parent)
@@ -47,17 +123,20 @@ F3Controller::F3Controller(QObject *parent)
             m_stageOutput += rest;
             appendLog(rest);
         }
-        Continuation next = std::move(m_next);
-        m_next = nullptr;
-        if (next)
-            next(exitCode, status == QProcess::CrashExit, applyBackspaces(m_stageOutput));
+        const StepHandler onDone = std::exchange(m_onDone, nullptr);
+        if (onDone)
+            (this->*onDone)({exitCode, status == QProcess::CrashExit, applyBackspaces(m_stageOutput)});
     });
     connect(&m_proc, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
         if (error != QProcess::FailedToStart)
             return;
-        m_next = nullptr;
-        fail(tr("Could not start %1").arg(QFileInfo(m_proc.program()).fileName()),
-             m_proc.errorString());
+        m_onDone = nullptr;
+        // Queued: ending a full test starts udisksctl on m_proc, which must
+        // not happen while QProcess is still reporting this failure.
+        QMetaObject::invokeMethod(this, [this, program = QFileInfo(m_proc.program()).fileName(),
+                                         detail = m_proc.errorString()] {
+            fail(tr("Could not start %1").arg(program), detail);
+        }, Qt::QueuedConnection);
     });
 
     m_ticker.setInterval(1000);
@@ -68,12 +147,17 @@ F3Controller::F3Controller(QObject *parent)
 
 F3Controller::~F3Controller()
 {
-    m_next = nullptr;
+    // The app is going away (normally only after a run has ended; otherwise
+    // e.g. at logout). Stop the tool without reacting to its exit, and still
+    // remove the full test's files, which needs no other program.
+    m_proc.disconnect(this);
     if (m_proc.state() != QProcess::NotRunning) {
         m_proc.terminate();
         if (!m_proc.waitForFinished(3000))
             m_proc.kill();
     }
+    if (m_cleanup == Cleanup::Pending && !m_keepTestFiles)
+        removeTestFiles();
 }
 
 int F3Controller::elapsed() const
@@ -183,6 +267,7 @@ void F3Controller::appendLog(const QString &text)
 void F3Controller::begin(const QString &target, int stepCount)
 {
     m_cancelRequested = false;
+    m_cleanup = Cleanup::None;
     m_target = target;
     m_log.clear();
     m_result.clear();
@@ -200,7 +285,7 @@ void F3Controller::begin(const QString &target, int stepCount)
 }
 
 void F3Controller::runStep(Stage stage, const QString &tool, const QStringList &args,
-                           bool elevated, Continuation next)
+                           bool elevated, StepHandler onDone)
 {
     const QString path = toolPath(tool);
     if (path.isEmpty()) {
@@ -230,37 +315,76 @@ void F3Controller::runStep(Stage stage, const QString &tool, const QStringList &
 
     setStage(stage);
     m_stageOutput.clear();
-    m_next = std::move(next);
+    m_onDone = onDone;
     appendLog(QStringLiteral("\n$ %1 %2\n").arg(QFileInfo(program).fileName(), fullArgs.join(QLatin1Char(' '))));
     m_proc.start(program, fullArgs);
 }
 
 void F3Controller::fail(const QString &title, const QString &detail)
 {
-    m_errorTitle = title;
-    m_errorDetail = detail;
-    emit errorChanged();
-    m_stage = NoStage;
-    setState(Failed);
+    end({Failed, title, detail, {}});
 }
 
 void F3Controller::cancelWith(const QString &title, const QString &detail)
 {
-    m_errorTitle = title;
-    m_errorDetail = detail;
-    emit errorChanged();
-    m_stage = NoStage;
-    setState(Cancelled);
+    end({Cancelled, title, detail, {}});
 }
 
 void F3Controller::finish(const QVariantMap &result)
 {
-    m_result = result;
-    m_result.insert(QStringLiteral("finishedAt"), QDateTime::currentDateTime());
-    emit resultChanged();
+    end({Finished, {}, {}, result});
+}
+
+void F3Controller::end(const Outcome &outcome)
+{
+    switch (m_cleanup) {
+    case Cleanup::None:
+        apply(outcome);
+        return;
+    case Cleanup::Running:
+        // The cleanup's own unmount couldn't run; the run's outcome stands.
+        appendLog(tr("\nNote: the drive could not be unmounted automatically.\n"));
+        m_cleanup = Cleanup::None;
+        apply(m_outcome);
+        return;
+    case Cleanup::Pending:
+        break;
+    }
+
+    // However a full test ends, its test files go (unless kept) and a drive
+    // the app mounted is unmounted again, before the outcome is shown.
+    m_outcome = outcome;
+    m_cleanup = Cleanup::Running;
+    if (!m_keepTestFiles) {
+        setStage(CleaningUp);
+        if (const int removed = removeTestFiles())
+            appendLog(tr("\nRemoved %n test file(s) from the drive.\n", nullptr, removed));
+    }
+    if (!m_weMounted) {
+        m_cleanup = Cleanup::None;
+        apply(m_outcome);
+        return;
+    }
+    m_weMounted = false;
+    runStep(Unmounting, QStringLiteral("udisksctl"),
+            {QStringLiteral("unmount"), QStringLiteral("-b"), m_device}, false,
+            &F3Controller::onCleanupUnmounted);
+}
+
+void F3Controller::apply(const Outcome &outcome)
+{
+    if (outcome.state == Finished) {
+        m_result = outcome.result;
+        m_result.insert(QStringLiteral("finishedAt"), QDateTime::currentDateTime());
+        emit resultChanged();
+        setProgress(1);
+    } else {
+        m_errorTitle = outcome.errorTitle;
+        m_errorDetail = outcome.errorDetail;
+        emit errorChanged();
+    }
     m_stage = NoStage;
-    setProgress(1);
-    setState(Finished);
+    setState(outcome.state);
 }
 
 void F3Controller::cancel()
@@ -327,277 +451,268 @@ bool F3Controller::explainCommonError(int exitCode, const QString &output)
 
 // ---------------------------------------------------------------- full test
 
-void F3Controller::startFullTest(const QString &partition, const QString &mountPoint,
-                                 bool useCachedFiles, bool keepTestFiles)
+void F3Controller::startFullTest(const QVariantMap &drive, bool useCachedFiles, bool keepTestFiles)
 {
     if (m_state == Running)
         return;
     m_mode = QStringLiteral("full");
+    m_device = drive.value(QStringLiteral("volumePath")).toString();
+    m_mountPoint = drive.value(QStringLiteral("volumeMountPoint")).toString();
+    m_driveBytes = drive.value(QStringLiteral("sizeBytes"), -1).toLongLong();
     m_useCached = useCachedFiles;
     m_keepTestFiles = keepTestFiles;
     m_writeOutput.clear();
-    m_readOutput.clear();
     m_weMounted = false;
     m_lastSector = -1;
 
-    m_device = partition;
-    m_mountPoint = mountPoint;
-
-    begin(partition, 2);
+    begin(m_device, 2);
+    m_cleanup = Cleanup::Pending;
 
     if (!m_mountPoint.isEmpty()) {
         fullTestWrite();
         return;
     }
-
     runStep(Mounting, QStringLiteral("udisksctl"),
             {QStringLiteral("mount"), QStringLiteral("-b"), m_device}, false,
-            [this](int exitCode, bool, const QString &output) {
-                if (exitCode != 0) {
-                    fail(tr("Could not mount the drive"),
-                         output.trimmed().isEmpty() ? tr("udisksctl failed to mount %1.").arg(m_device)
-                                                    : output.trimmed());
-                    return;
-                }
-                // "Mounted /dev/sdc1 at /media/user/LABEL" (older versions add a period)
-                const int at = output.lastIndexOf(QLatin1String(" at "));
-                QString mp = at >= 0 ? output.mid(at + 4).trimmed() : QString();
-                if (mp.endsWith(QLatin1Char('.')) && !QFileInfo(mp).isDir())
-                    mp.chop(1);
-                if (!QFileInfo(mp).isDir()) {
-                    fail(tr("Could not mount the drive"),
-                         tr("The drive was mounted but its location could not be determined."));
-                    return;
-                }
-                m_mountPoint = mp;
-                m_weMounted = true;
-                fullTestWrite();
-            });
+            &F3Controller::onMounted);
+}
+
+void F3Controller::onMounted(const StepResult &r)
+{
+    if (r.exitCode != 0) {
+        fail(tr("Could not mount the drive"),
+             r.output.trimmed().isEmpty() ? tr("udisksctl failed to mount %1.").arg(m_device)
+                                          : r.output.trimmed());
+        return;
+    }
+    // "Mounted /dev/sdc1 at /media/user/LABEL" (older versions add a period)
+    const int at = r.output.lastIndexOf(QLatin1String(" at "));
+    QString mp = at >= 0 ? r.output.mid(at + 4).trimmed() : QString();
+    if (mp.endsWith(QLatin1Char('.')) && !QFileInfo(mp).isDir())
+        mp.chop(1);
+    if (!QFileInfo(mp).isDir()) {
+        fail(tr("Could not mount the drive"),
+             tr("The drive was mounted but its location could not be determined."));
+        return;
+    }
+    m_mountPoint = mp;
+    m_weMounted = true;
+    fullTestWrite();
 }
 
 void F3Controller::fullTestWrite()
 {
-    if (m_useCached && !QDir(m_mountPoint).entryList({QStringLiteral("*.h2w")}, QDir::Files).isEmpty()) {
+    if (m_useCached && !testFiles().isEmpty()) {
         appendLog(tr("\nUsing test files already on the drive; skipping the write step.\n"));
         ++m_stepIndex;
         fullTestRead();
         return;
     }
-
     runStep(Writing, QStringLiteral("f3write"),
             {QStringLiteral("--show-progress=1"), m_mountPoint}, false,
-            [this](int exitCode, bool crashed, const QString &output) {
-                m_writeOutput = output;
-                if (m_cancelRequested || crashed) {
-                    cleanupAfterFullTest([this] { setState(Cancelled); });
-                    return;
-                }
-                if (exitCode != 0 || output.contains(QLatin1String("No space!"))) {
-                    cleanupAfterFullTest([this, exitCode, output] {
-                        if (output.contains(QLatin1String("No space!")) || exitCode == ENOSPC)
-                            fail(tr("The drive is full"),
-                                 tr("The full test needs free space to write its test files. "
-                                    "Delete some files or reformat the drive, then try again."));
-                        else if (!explainCommonError(exitCode, output))
-                            fail(tr("Writing test data failed"),
-                                 tr("f3write stopped with exit code %1. See the log for details.").arg(exitCode));
-                    });
-                    return;
-                }
-                fullTestRead();
-            });
+            &F3Controller::onWriteFinished);
+}
+
+void F3Controller::onWriteFinished(const StepResult &r)
+{
+    m_writeOutput = r.output;
+    if (m_cancelRequested || r.crashed) {
+        cancelWith({}, {});   // stopped by the user
+        return;
+    }
+    if (r.output.contains(QLatin1String("No space!")) || r.exitCode == ENOSPC) {
+        fail(tr("The drive is full"),
+             tr("The full test needs free space to write its test files. "
+                "Delete some files or reformat the drive, then try again."));
+        return;
+    }
+    if (r.exitCode != 0) {
+        if (!explainCommonError(r.exitCode, r.output))
+            fail(tr("Writing test data failed"),
+                 tr("f3write stopped with exit code %1. See the log for details.").arg(r.exitCode));
+        return;
+    }
+    fullTestRead();
 }
 
 void F3Controller::fullTestRead()
 {
     runStep(Reading, QStringLiteral("f3read"),
             {QStringLiteral("--show-progress=1"), m_mountPoint}, false,
-            [this](int exitCode, bool crashed, const QString &output) {
-                m_readOutput = output;
-                if (m_cancelRequested || crashed) {
-                    cleanupAfterFullTest([this] { setState(Cancelled); });
-                    return;
-                }
-                const FullTestResult r = parseFullTest(m_writeOutput, m_readOutput);
-                if (exitCode != 0 || !r.valid) {
-                    cleanupAfterFullTest([this, exitCode, output] {
-                        if (!explainCommonError(exitCode, output))
-                            fail(tr("Verifying test data failed"),
-                                 tr("f3read stopped with exit code %1. See the log for details.").arg(exitCode));
-                    });
-                    return;
-                }
-                if (r.okSectors + r.lostSectors == 0) {
-                    cleanupAfterFullTest([this] {
-                        fail(tr("No test data found"),
-                             tr("There were no test files to verify. Turn off \"Use test files "
-                                "already on the drive\" and run the test again."));
-                    });
-                    return;
-                }
-
-                const qint64 sector = 512;
-                const qint64 ok = r.okSectors * sector;
-                const qint64 lost = r.lostSectors * sector;
-                QVariantMap res;
-                res[QStringLiteral("kind")] = QStringLiteral("full");
-                res[QStringLiteral("verdict")] = lost == 0 ? QStringLiteral("genuine")
-                                                           : QStringLiteral("counterfeit");
-                res[QStringLiteral("target")] = m_target;
-                res[QStringLiteral("okBytes")] = double(ok);
-                res[QStringLiteral("lostBytes")] = double(lost);
-                res[QStringLiteral("testedBytes")] = double(ok + lost);
-                res[QStringLiteral("okText")] = formatBytes(ok);
-                res[QStringLiteral("lostText")] = formatBytes(lost);
-                res[QStringLiteral("testedText")] = formatBytes(ok + lost);
-                res[QStringLiteral("usableRatio")] = double(ok) / double(ok + lost);
-                res[QStringLiteral("corruptedText")] = formatBytes(r.corruptedSectors * sector);
-                res[QStringLiteral("changedText")] = formatBytes(r.changedSectors * sector);
-                res[QStringLiteral("overwrittenText")] = formatBytes(r.overwrittenSectors * sector);
-                res[QStringLiteral("writeSpeed")] = r.writeSpeed;
-                res[QStringLiteral("readSpeed")] = r.readSpeed;
-                res[QStringLiteral("warnings")] = r.warnings;
-                res[QStringLiteral("canFix")] = false;
-                cleanupAfterFullTest([this, res] { finish(res); });
-            });
+            &F3Controller::onReadFinished);
 }
 
-void F3Controller::cleanupAfterFullTest(std::function<void()> then)
+void F3Controller::onReadFinished(const StepResult &r)
 {
-    if (!m_keepTestFiles && !m_mountPoint.isEmpty()) {
-        setStage(CleaningUp);
-        QDir dir(m_mountPoint);
-        const QStringList files = dir.entryList({QStringLiteral("*.h2w")}, QDir::Files);
-        for (const QString &f : files)
-            dir.remove(f);
-        if (!files.isEmpty())
-            appendLog(tr("\nRemoved %n test file(s) from the drive.\n", nullptr, int(files.size())));
-    }
-
-    if (!m_weMounted) {
-        then();
+    if (m_cancelRequested || r.crashed) {
+        cancelWith({}, {});   // stopped by the user
         return;
     }
-    m_weMounted = false;
-    runStep(Unmounting, QStringLiteral("udisksctl"),
-            {QStringLiteral("unmount"), QStringLiteral("-b"), m_device}, false,
-            [this, then](int exitCode, bool, const QString &) {
-                if (exitCode != 0)
-                    appendLog(tr("\nNote: the drive could not be unmounted automatically.\n"));
-                then();
-            });
+    const FullTestResult result = parseFullTest(m_writeOutput, r.output);
+    if (r.exitCode != 0 || !result.valid) {
+        if (!explainCommonError(r.exitCode, r.output))
+            fail(tr("Verifying test data failed"),
+                 tr("f3read stopped with exit code %1. See the log for details.").arg(r.exitCode));
+        return;
+    }
+    if (result.okSectors + result.lostSectors == 0) {
+        fail(tr("No test data found"),
+             tr("There were no test files to verify. Turn off \"Use test files "
+                "already on the drive\" and run the test again."));
+        return;
+    }
+    finish(fullTestResultMap(result, m_target, m_driveBytes));
+}
+
+void F3Controller::onCleanupUnmounted(const StepResult &r)
+{
+    if (r.exitCode != 0)
+        appendLog(tr("\nNote: the drive could not be unmounted automatically.\n"));
+    m_cleanup = Cleanup::None;
+    apply(m_outcome);
+}
+
+// The files f3write creates in the mount point (1.h2w, 2.h2w, ...).
+QStringList F3Controller::testFiles() const
+{
+    if (m_mountPoint.isEmpty())
+        return {};
+    QStringList files = QDir(m_mountPoint).entryList({QStringLiteral("*.h2w")}, QDir::Files);
+    files.removeIf([](const QString &f) { return !isTestFileName(f); });
+    return files;
+}
+
+int F3Controller::removeTestFiles()
+{
+    const QStringList files = testFiles();
+    QDir dir(m_mountPoint);
+    for (const QString &f : files)
+        dir.remove(f);
+    return int(files.size());
 }
 
 // ---------------------------------------------------------------- probe & fix
 
-void F3Controller::startProbe(const QString &device, const QStringList &mountedPartitions,
-                              bool minMemory, bool destructive)
+bool F3Controller::confirmDrive(const QString &path, const Drive &expected)
+{
+    const std::optional<Drive> now = DriveModel::lookup(path);
+    if (!now) {
+        fail(tr("Drive not found"),
+             tr("%1 is no longer connected. Plug the drive in and choose it again.").arg(path));
+        return false;
+    }
+    if (!sameHardware(*now, expected)) {
+        fail(tr("The drive has changed"),
+             tr("%1 is now a different drive (%2). Nothing was done to it. "
+                "Choose the drive again on the first page.").arg(path, now->name));
+        return false;
+    }
+    return true;
+}
+
+void F3Controller::startProbe(const QVariantMap &drive, bool minMemory, bool destructive)
 {
     if (m_state == Running)
         return;
+    const Drive chosen = driveFromMap(drive);
     m_mode = QStringLiteral("probe");
-    m_device = device;
+    m_device = chosen.path;
     m_lastSector = -1;
-    begin(device, 1);
+    m_probeResult.clear();
+    begin(m_device, 1);
 
-    QStringList args;
+    // The drive may have been swapped since it was chosen.
+    if (!confirmDrive(m_device, chosen))
+        return;
+    m_probedDrive = chosen;
+
+    m_probeArgs.clear();
     if (minMemory)
-        args << QStringLiteral("--min-memory");
+        m_probeArgs << QStringLiteral("--min-memory");
     if (destructive)
-        args << QStringLiteral("--destructive");
-    args << QStringLiteral("--time-ops") << device;
+        m_probeArgs << QStringLiteral("--destructive");
+    m_probeArgs << QStringLiteral("--time-ops") << m_device;
 
-    // Unmount partitions one at a time, then probe.
-    auto pending = std::make_shared<QStringList>(mountedPartitions);
-    auto step = std::make_shared<std::function<void()>>();
-    *step = [this, pending, step, args] {
-        if (pending->isEmpty()) {
-            runStep(Probing, QStringLiteral("f3probe"), args, true,
-                    [this](int code, bool crashed, const QString &out) { onProbeFinished(code, crashed, out); });
-            return;
-        }
-        const QString part = pending->takeFirst();
-        runStep(Unmounting, QStringLiteral("udisksctl"),
-                {QStringLiteral("unmount"), QStringLiteral("-b"), part}, false,
-                [this, part, step](int exitCode, bool, const QString &output) {
-                    if (exitCode != 0) {
-                        fail(tr("Could not unmount %1").arg(part),
-                             output.trimmed().isEmpty()
-                                 ? tr("Close any files or windows using the drive and try again.")
-                                 : output.trimmed());
-                        return;
-                    }
-                    (*step)();
-                });
-    };
-    (*step)();
+    m_toUnmount = drive.value(QStringLiteral("mountedPartitions")).toStringList();
+    unmountNextOrProbe();
 }
 
-void F3Controller::onProbeFinished(int exitCode, bool crashed, const QString &output)
+// Unmounts the drive's partitions one at a time, then probes.
+void F3Controller::unmountNextOrProbe()
 {
-    if (crashed) {
+    if (m_toUnmount.isEmpty()) {
+        runStep(Probing, QStringLiteral("f3probe"), m_probeArgs, true, &F3Controller::onProbeFinished);
+        return;
+    }
+    runStep(Unmounting, QStringLiteral("udisksctl"),
+            {QStringLiteral("unmount"), QStringLiteral("-b"), m_toUnmount.first()}, false,
+            &F3Controller::onPartitionUnmounted);
+}
+
+void F3Controller::onPartitionUnmounted(const StepResult &r)
+{
+    if (r.exitCode != 0) {
+        fail(tr("Could not unmount %1").arg(m_toUnmount.first()),
+             r.output.trimmed().isEmpty() ? tr("Close any files or windows using the drive and try again.")
+                                          : r.output.trimmed());
+        return;
+    }
+    m_toUnmount.removeFirst();
+    unmountNextOrProbe();
+}
+
+void F3Controller::onProbeFinished(const StepResult &r)
+{
+    if (r.crashed) {
         fail(tr("The probe was interrupted"),
              tr("f3probe stopped unexpectedly. Data on the drive may not have been restored."));
         return;
     }
-    const bool isVerdict = exitCode == 0 || (exitCode > kProbeResultBase && exitCode < kProbeResultBase + 10);
+    const bool isVerdict = r.exitCode == 0
+                           || (r.exitCode > kProbeResultBase && r.exitCode < kProbeResultBase + 10);
     if (!isVerdict) {
-        if (!explainCommonError(exitCode, output))
+        if (!explainCommonError(r.exitCode, r.output))
             fail(tr("The probe failed"),
-                 tr("f3probe stopped with exit code %1. See the log for details.").arg(exitCode));
+                 tr("f3probe stopped with exit code %1. See the log for details.").arg(r.exitCode));
         return;
     }
 
-    const ProbeResult r = parseProbe(output);
-    QVariantMap res;
-    res[QStringLiteral("kind")] = QStringLiteral("probe");
-    res[QStringLiteral("target")] = m_target;
-    switch (r.verdict) {
-    case ProbeResult::Genuine: res[QStringLiteral("verdict")] = QStringLiteral("genuine"); break;
-    case ProbeResult::Counterfeit: res[QStringLiteral("verdict")] = QStringLiteral("counterfeit"); break;
-    case ProbeResult::Damaged: res[QStringLiteral("verdict")] = QStringLiteral("damaged"); break;
-    default: res[QStringLiteral("verdict")] = QStringLiteral("unknown"); break;
-    }
-    res[QStringLiteral("fakeType")] = r.fakeType;
-    res[QStringLiteral("usableBytes")] = double(r.usableBytes);
-    res[QStringLiteral("announcedBytes")] = double(r.announcedBytes);
-    res[QStringLiteral("usableText")] = formatBytes(r.usableBytes);
-    res[QStringLiteral("announcedText")] = formatBytes(r.announcedBytes);
-    res[QStringLiteral("missingText")] = (r.usableBytes >= 0 && r.announcedBytes > r.usableBytes)
-                                             ? formatBytes(r.announcedBytes - r.usableBytes) : QString();
-    res[QStringLiteral("usableRatio")] = (r.usableBytes >= 0 && r.announcedBytes > 0)
-                                             ? double(r.usableBytes) / double(r.announcedBytes) : -1.0;
-    res[QStringLiteral("blockSizeText")] = r.blockSize > 0 ? tr("%1 bytes").arg(r.blockSize) : QString();
-    res[QStringLiteral("moduleSize")] = r.moduleSize;
-    res[QStringLiteral("cacheSize")] = r.cacheSize;
-    res[QStringLiteral("probeTime")] = r.probeTime;
-    m_lastSector = r.lastSector;
-    res[QStringLiteral("canFix")] = r.verdict == ProbeResult::Counterfeit && r.lastSector > 0 && m_hasFix;
-    finish(res);
+    const ProbeResult probe = parseProbe(r.output);
+    m_lastSector = probe.lastSector;
+    m_probeResult = probeResultMap(probe, m_target,
+                                   probe.verdict == ProbeResult::Counterfeit && probe.lastSector > 0 && m_hasFix);
+    finish(m_probeResult);
 }
 
 void F3Controller::startFix()
 {
     if (m_state == Running || m_lastSector <= 0 || m_device.isEmpty())
         return;
-    const QVariantMap probe = m_result;
     m_mode = QStringLiteral("fix");
     begin(m_device, 1);
+
+    // f3fix rewrites the partition table: never on a drive that wasn't probed.
+    if (!confirmDrive(m_device, m_probedDrive))
+        return;
+
     runStep(Fixing, QStringLiteral("f3fix"),
             {QStringLiteral("--last-sec=%1").arg(m_lastSector), m_device}, true,
-            [this, probe](int exitCode, bool, const QString &output) {
-                if (exitCode != 0) {
-                    if (!explainCommonError(exitCode, output))
-                        fail(tr("Fixing the drive failed"),
-                             tr("f3fix stopped with exit code %1. See the log for details.").arg(exitCode));
-                    return;
-                }
-                QVariantMap res = probe;
-                res[QStringLiteral("kind")] = QStringLiteral("fix");
-                res[QStringLiteral("canFix")] = false;
-                m_lastSector = -1;
-                finish(res);
-            });
+            &F3Controller::onFixFinished);
+}
+
+void F3Controller::onFixFinished(const StepResult &r)
+{
+    if (r.exitCode != 0) {
+        if (!explainCommonError(r.exitCode, r.output))
+            fail(tr("Fixing the drive failed"),
+                 tr("f3fix stopped with exit code %1. See the log for details.").arg(r.exitCode));
+        return;
+    }
+    QVariantMap res = m_probeResult;
+    res[QStringLiteral("kind")] = QStringLiteral("fix");
+    res[QStringLiteral("canFix")] = false;
+    m_lastSector = -1;
+    finish(res);
 }
 
 // ---------------------------------------------------------------- report

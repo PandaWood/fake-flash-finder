@@ -139,6 +139,14 @@ int main(int argc, char *argv[])
         QMetaObject::invokeMethod(popup, "close");
         wait(300);
     };
+    // The fake USB drive, as the pages pass it to the controller.
+    auto fakeDrive = [&] {
+        int row = -1;
+        QMetaObject::invokeMethod(drives, "indexOfPath", qReturnArg(row), QStringLiteral("/dev/sdz"));
+        QVariantMap drive;
+        QMetaObject::invokeMethod(drives, "get", qReturnArg(drive), row);
+        return drive;
+    };
     auto resetTo = [&](int page) {
         QMetaObject::invokeMethod(f3, "reset");
         window->setProperty("page", page);
@@ -180,7 +188,7 @@ int main(int argc, char *argv[])
 
     // Quick probe: counterfeit, then fix.
     qputenv("FAKE_VERDICT", "counterfeit");
-    QMetaObject::invokeMethod(f3, "startProbe", QString(QStringLiteral("/dev/sdz")), QStringList(), false, false);
+    QMetaObject::invokeMethod(f3, "startProbe", fakeDrive(), false, false);
     wait(1200);
     shot(QStringLiteral("06-progress-probe"));
     finish();
@@ -193,16 +201,24 @@ int main(int argc, char *argv[])
 
     // Full test: passes.
     resetTo(1);
-    QMetaObject::invokeMethod(f3, "startFullTest", QString(QStringLiteral("/dev/sdz1")), QString(), false, false);
+    QMetaObject::invokeMethod(f3, "startFullTest", fakeDrive(), false, false);
     wait(2200);
     shot(QStringLiteral("09-progress-full"));
     finish();
     shot(QStringLiteral("10-result-full-ok"));
 
+    // Full test: nothing lost, but files filled half the drive.
+    resetTo(1);
+    QVariantMap halfFree = fakeDrive();
+    halfFree[QStringLiteral("sizeBytes")] = 2 * halfFree.value(QStringLiteral("sizeBytes")).toLongLong();
+    QMetaObject::invokeMethod(f3, "startFullTest", halfFree, false, false);
+    finish();
+    shot(QStringLiteral("10b-result-full-partial"));
+
     // Full test: data lost.
     qputenv("FAKE_LOST", "1");
     resetTo(1);
-    QMetaObject::invokeMethod(f3, "startFullTest", QString(QStringLiteral("/dev/sdz1")), QString(), false, false);
+    QMetaObject::invokeMethod(f3, "startFullTest", fakeDrive(), false, false);
     finish();
     shot(QStringLiteral("11-result-full-lost"));
     qunsetenv("FAKE_LOST");
@@ -210,14 +226,14 @@ int main(int argc, char *argv[])
     // Probe: genuine.
     qputenv("FAKE_VERDICT", "genuine");
     resetTo(1);
-    QMetaObject::invokeMethod(f3, "startProbe", QString(QStringLiteral("/dev/sdz")), QStringList(), false, false);
+    QMetaObject::invokeMethod(f3, "startProbe", fakeDrive(), false, false);
     finish();
     shot(QStringLiteral("12-result-genuine"));
 
     // Probe: password prompt dismissed.
     qputenv("FAKE_PKEXEC_DENY", "1");
     resetTo(1);
-    QMetaObject::invokeMethod(f3, "startProbe", QString(QStringLiteral("/dev/sdz")), QStringList(), false, false);
+    QMetaObject::invokeMethod(f3, "startProbe", fakeDrive(), false, false);
     finish();
     shot(QStringLiteral("13-result-auth-failed"));
 

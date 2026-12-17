@@ -2,14 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
 <context>
-    <name>CapacityBar</name>
-    <message>
-        <location filename="../qml/components/CapacityBar.qml" line="63"/>
-        <source>%1% usable</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>ConfirmDialog</name>
     <message>
         <location filename="../qml/components/ConfirmDialog.qml" line="10"/>
@@ -25,22 +17,27 @@
 <context>
     <name>DriveCard</name>
     <message>
-        <location filename="../qml/components/DriveCard.qml" line="77"/>
+        <location filename="../qml/components/DriveCard.qml" line="20"/>
         <source>No filesystem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/DriveCard.qml" line="78"/>
-        <source>Mounted</source>
+        <location filename="../qml/components/DriveCard.qml" line="71"/>
+        <source>Memory card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/DriveCard.qml" line="78"/>
-        <source>Not mounted</source>
+        <location filename="../qml/components/DriveCard.qml" line="71"/>
+        <source>USB drive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/DriveCard.qml" line="80"/>
+        <location filename="../qml/components/DriveCard.qml" line="73"/>
+        <source>%1 (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/DriveCard.qml" line="19"/>
         <source>Read-only</source>
         <translation type="unfinished"></translation>
     </message>
@@ -48,52 +45,67 @@
 <context>
     <name>DrivePage</name>
     <message>
-        <location filename="../qml/pages/DrivePage.qml" line="22"/>
-        <source>Choose a folder on the drive to test</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DrivePage.qml" line="42"/>
+        <location filename="../qml/pages/DrivePage.qml" line="71"/>
         <source>Choose a drive to test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DrivePage.qml" line="48"/>
-        <source>Insert a USB flash drive or memory card. Internal disks are never listed.</source>
+        <location filename="../qml/pages/DrivePage.qml" line="77"/>
+        <source>Only USB drives and memory cards are shown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DrivePage.qml" line="57"/>
-        <source>Refresh</source>
+        <location filename="../qml/pages/DrivePage.qml" line="192"/>
+        <source>Plug in a USB drive or memory card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DrivePage.qml" line="132"/>
-        <source>Waiting for a drive</source>
+        <location filename="../qml/pages/DrivePage.qml" line="204"/>
+        <source>It will show up here within a few seconds</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DrivePage.qml" line="133"/>
+        <location filename="../qml/pages/DrivePage.qml" line="205"/>
+        <source>The lsblk tool was not found. Install util-linux to detect drives.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DrivePage.qml" line="221"/>
+        <source>External disks only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DrivePage.qml" line="222"/>
+        <source>Internal disks are not listed, so they can&apos;t be picked by mistake.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DrivePage.qml" line="226"/>
+        <source>Files are kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DrivePage.qml" line="227"/>
+        <source>Testing doesn&apos;t change your files. If anything needs to be erased, you will be prompted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DrivePage.qml" line="231"/>
+        <source>How long will it take?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DrivePage.qml" line="232"/>
+        <source>A quick probe takes about 1–15 mins. A full test can take hours.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DrivePage.qml" line="193"/>
         <source>Drive detection unavailable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DrivePage.qml" line="141"/>
-        <source>Plug in a USB drive or insert a memory card. It will appear here automatically.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DrivePage.qml" line="142"/>
-        <source>The lsblk tool was not found. You can still test a folder on a mounted drive.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DrivePage.qml" line="159"/>
-        <source>Test a folder instead…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/DrivePage.qml" line="164"/>
+        <location filename="../qml/pages/DrivePage.qml" line="242"/>
         <source>Continue</source>
         <translation type="unfinished"></translation>
     </message>
@@ -101,175 +113,151 @@
 <context>
     <name>F3Controller</name>
     <message>
-        <location filename="../backend/f3controller.cpp" line="58"/>
+        <location filename="../backend/f3controller.cpp" line="138"/>
         <source>Could not start %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="206"/>
+        <location filename="../backend/f3controller.cpp" line="292"/>
         <source>%1 is not installed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="207"/>
+        <location filename="../backend/f3controller.cpp" line="293"/>
         <source>Install the f3 package (for example: sudo apt install f3) and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="216"/>
+        <location filename="../backend/f3controller.cpp" line="302"/>
         <source>Administrator access unavailable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="217"/>
+        <location filename="../backend/f3controller.cpp" line="303"/>
         <source>pkexec was not found, so %1 cannot get access to the drive. Install polkit, or run this program as root.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="279"/>
-        <source>Authorization cancelled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../backend/f3controller.cpp" line="280"/>
-        <source>Administrator access is needed to read and write the drive directly.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../backend/f3controller.cpp" line="284"/>
+        <location filename="../backend/f3controller.cpp" line="419"/>
         <source>Not enough memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="285"/>
+        <location filename="../backend/f3controller.cpp" line="420"/>
         <source>f3probe ran out of memory. Try again with &quot;Use less memory&quot; enabled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="289"/>
+        <location filename="../backend/f3controller.cpp" line="424"/>
         <source>This is a partition, not a disk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="290"/>
+        <location filename="../backend/f3controller.cpp" line="425"/>
         <source>Quick probe has to run on the whole drive (for example /dev/sdb, not /dev/sdb1).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="294"/>
+        <location filename="../backend/f3controller.cpp" line="429"/>
         <source>Not a USB drive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="295"/>
+        <location filename="../backend/f3controller.cpp" line="430"/>
         <source>f3probe only supports USB drives. Use the full test for SD cards in built-in readers and other devices.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="300"/>
+        <location filename="../backend/f3controller.cpp" line="435"/>
         <source>Permission denied</source>
         <translation type="unfinished">权限错误</translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="301"/>
+        <location filename="../backend/f3controller.cpp" line="436"/>
         <source>The drive could not be accessed. It may be write-protected or in use.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="305"/>
+        <location filename="../backend/f3controller.cpp" line="440"/>
+        <location filename="../backend/f3controller.cpp" line="600"/>
         <source>Drive not found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="306"/>
-        <source>The drive or folder no longer exists. It may have been unplugged.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../backend/f3controller.cpp" line="310"/>
-        <source>Not a folder</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../backend/f3controller.cpp" line="310"/>
-        <source>The path given for the full test is not a folder.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../backend/f3controller.cpp" line="314"/>
+        <location filename="../backend/f3controller.cpp" line="445"/>
         <source>Drive is read-only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="315"/>
+        <location filename="../backend/f3controller.cpp" line="446"/>
         <source>The drive is mounted read-only or its write-protect switch is on.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="351"/>
-        <location filename="../backend/f3controller.cpp" line="362"/>
+        <location filename="../backend/f3controller.cpp" line="483"/>
+        <location filename="../backend/f3controller.cpp" line="494"/>
         <source>Could not mount the drive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="352"/>
+        <location filename="../backend/f3controller.cpp" line="484"/>
         <source>udisksctl failed to mount %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="363"/>
+        <location filename="../backend/f3controller.cpp" line="495"/>
         <source>The drive was mounted but its location could not be determined.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="375"/>
+        <location filename="../backend/f3controller.cpp" line="506"/>
         <source>
 Using test files already on the drive; skipping the write step.
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="392"/>
+        <location filename="../backend/f3controller.cpp" line="524"/>
         <source>The drive is full</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="393"/>
+        <location filename="../backend/f3controller.cpp" line="525"/>
         <source>The full test needs free space to write its test files. Delete some files or reformat the drive, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="396"/>
+        <location filename="../backend/f3controller.cpp" line="531"/>
         <source>Writing test data failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="397"/>
+        <location filename="../backend/f3controller.cpp" line="532"/>
         <source>f3write stopped with exit code %1. See the log for details.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="419"/>
+        <location filename="../backend/f3controller.cpp" line="554"/>
         <source>Verifying test data failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="420"/>
+        <location filename="../backend/f3controller.cpp" line="555"/>
         <source>f3read stopped with exit code %1. See the log for details.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="426"/>
+        <location filename="../backend/f3controller.cpp" line="559"/>
         <source>No test data found</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="427"/>
+        <location filename="../backend/f3controller.cpp" line="560"/>
         <source>There were no test files to verify. Turn off &quot;Use test files already on the drive&quot; and run the test again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../backend/f3controller.cpp" line="468"/>
+        <location filename="../backend/f3controller.cpp" line="361"/>
         <source>
 Removed %n test file(s) from the drive.
 </source>
@@ -278,144 +266,180 @@ Removed %n test file(s) from the drive.
         </translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="480"/>
+        <location filename="../backend/f3controller.cpp" line="346"/>
+        <location filename="../backend/f3controller.cpp" line="570"/>
         <source>
 Note: the drive could not be unmounted automatically.
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="518"/>
+        <location filename="../backend/f3controller.cpp" line="414"/>
+        <source>Test cancelled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../backend/f3controller.cpp" line="415"/>
+        <source>The password prompt was closed. Nothing on the drive was changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../backend/f3controller.cpp" line="441"/>
+        <source>The drive no longer exists. It may have been unplugged.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../backend/f3controller.cpp" line="601"/>
+        <source>%1 is no longer connected. Plug the drive in and choose it again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../backend/f3controller.cpp" line="605"/>
+        <source>The drive has changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../backend/f3controller.cpp" line="606"/>
+        <source>%1 is now a different drive (%2). Nothing was done to it. Choose the drive again on the first page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../backend/f3controller.cpp" line="655"/>
         <source>Could not unmount %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="520"/>
+        <location filename="../backend/f3controller.cpp" line="656"/>
         <source>Close any files or windows using the drive and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="533"/>
+        <location filename="../backend/f3controller.cpp" line="667"/>
         <source>The probe was interrupted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="534"/>
+        <location filename="../backend/f3controller.cpp" line="668"/>
         <source>f3probe stopped unexpectedly. Data on the drive may not have been restored.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="540"/>
+        <location filename="../backend/f3controller.cpp" line="675"/>
         <source>The probe failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="541"/>
+        <location filename="../backend/f3controller.cpp" line="676"/>
         <source>f3probe stopped with exit code %1. See the log for details.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="564"/>
+        <location filename="../backend/f3controller.cpp" line="97"/>
         <source>%1 bytes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="585"/>
+        <location filename="../backend/f3controller.cpp" line="707"/>
         <source>Fixing the drive failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="586"/>
+        <location filename="../backend/f3controller.cpp" line="708"/>
         <source>f3fix stopped with exit code %1. See the log for details.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="607"/>
-        <source>F3 Qt report — %1</source>
+        <location filename="../backend/f3controller.cpp" line="728"/>
+        <source>Fake Flash Finder report — %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="609"/>
+        <location filename="../backend/f3controller.cpp" line="730"/>
         <source>Target: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="610"/>
+        <location filename="../backend/f3controller.cpp" line="731"/>
         <source>Test: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="610"/>
+        <location filename="../backend/f3controller.cpp" line="731"/>
         <source>Full test (f3write + f3read)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="611"/>
+        <location filename="../backend/f3controller.cpp" line="732"/>
         <source>Fix (f3fix)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="612"/>
+        <location filename="../backend/f3controller.cpp" line="733"/>
         <source>Quick probe (f3probe)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="613"/>
+        <location filename="../backend/f3controller.cpp" line="734"/>
         <source>Result: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="620"/>
+        <location filename="../backend/f3controller.cpp" line="748"/>
+        <source>%1: %2 (%3 bytes)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../backend/f3controller.cpp" line="753"/>
         <source>Data OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="621"/>
+        <location filename="../backend/f3controller.cpp" line="754"/>
         <source>Data lost</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="622"/>
+        <location filename="../backend/f3controller.cpp" line="755"/>
         <source>Write speed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="623"/>
+        <location filename="../backend/f3controller.cpp" line="756"/>
         <source>Read speed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="625"/>
+        <location filename="../backend/f3controller.cpp" line="758"/>
         <source>Fake type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="626"/>
+        <location filename="../backend/f3controller.cpp" line="759"/>
         <source>Announced size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="627"/>
+        <location filename="../backend/f3controller.cpp" line="760"/>
         <source>Usable size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="628"/>
+        <location filename="../backend/f3controller.cpp" line="761"/>
         <source>Block size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="629"/>
+        <location filename="../backend/f3controller.cpp" line="762"/>
         <source>Module</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="630"/>
+        <location filename="../backend/f3controller.cpp" line="763"/>
         <source>Probe time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/f3controller.cpp" line="633"/>
+        <location filename="../backend/f3controller.cpp" line="766"/>
         <source>f3 version: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -479,11 +503,11 @@ Note: the drive could not be unmounted automatically.
     </message>
     <message>
         <location filename="../qml/components/HelpDrawer.qml" line="125"/>
-        <source>F3 Qt %1 · f3 %2&lt;br&gt;GUI by Tianze Wang and contributors. F3 by Michel Machado.&lt;br&gt;&lt;a href=&quot;https://github.com/zwpwjwtz/f3-qt&quot;&gt;Project home&lt;/a&gt; · Licensed under the GNU GPL v3 or later. This program comes with ABSOLUTELY NO WARRANTY.</source>
+        <source>Fake Flash Finder %1 · f3 %2&lt;br&gt;By Peter van der Woude · &lt;a href=&quot;mailto:pandawoude@gmail.com&quot;&gt;pandawoude@gmail.com&lt;/a&gt;&lt;br&gt;&lt;br&gt;Based on &lt;a href=&quot;https://github.com/zwpwjwtz/f3-qt&quot;&gt;F3 Qt&lt;/a&gt; by Tianze Wang. Tests are run by &lt;a href=&quot;https://github.com/AltraMayor/f3&quot;&gt;F3&lt;/a&gt; by Michel Machado.&lt;br&gt;&lt;br&gt;Licensed under the GNU GPL v3 or later. This program comes with ABSOLUTELY NO WARRANTY.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/HelpDrawer.qml" line="130"/>
+        <location filename="../qml/components/HelpDrawer.qml" line="134"/>
         <source>not found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -536,12 +560,17 @@ This package is distributed in the hope that it will be useful, but WITHOUT ANY 
 <context>
     <name>LogView</name>
     <message>
-        <location filename="../qml/components/LogView.qml" line="18"/>
+        <location filename="../qml/components/LogView.qml" line="13"/>
         <source>Hide technical details</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/components/LogView.qml" line="18"/>
+        <location filename="../qml/components/LogView.qml" line="16"/>
+        <source>F3 counts 1 GB as 1,073,741,824 bytes, so its sizes look about 7% smaller than in the rest of the app.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/components/LogView.qml" line="12"/>
         <source>Show technical details</source>
         <translation type="unfinished"></translation>
     </message>
@@ -550,56 +579,57 @@ This package is distributed in the hope that it will be useful, but WITHOUT ANY 
     <name>Main</name>
     <message>
         <location filename="../qml/Main.qml" line="15"/>
-        <source>F3 Qt — Flash Drive Tester</source>
+        <location filename="../qml/Main.qml" line="137"/>
+        <source>Fake Flash Finder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="66"/>
+        <location filename="../qml/Main.qml" line="75"/>
         <source>Stop the test and quit?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="67"/>
+        <location filename="../qml/Main.qml" line="76"/>
         <source>The test is still running. Test files written so far will be removed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="68"/>
+        <location filename="../qml/Main.qml" line="77"/>
         <source>Stop and quit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="78"/>
+        <location filename="../qml/Main.qml" line="91"/>
         <source>Please wait for this step to finish</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="79"/>
+        <location filename="../qml/Main.qml" line="92"/>
         <source>The drive is being accessed directly. Quitting now could leave data on it unrecovered. The app will be ready to close as soon as this step completes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="81"/>
+        <location filename="../qml/Main.qml" line="94"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="132"/>
+        <location filename="../qml/Main.qml" line="143"/>
         <source>Flash drive authenticity tester</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="150"/>
+        <location filename="../qml/Main.qml" line="161"/>
         <source>Help</source>
         <translation type="unfinished">帮助</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="160"/>
+        <location filename="../qml/Main.qml" line="171"/>
         <source>F3 is not installed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="161"/>
+        <location filename="../qml/Main.qml" line="172"/>
         <source>Install the f3 package (for example: sudo apt install f3), then restart this app.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -985,7 +1015,7 @@ Continue?</source>
 <context>
     <name>OptionCard</name>
     <message>
-        <location filename="../qml/components/OptionCard.qml" line="77"/>
+        <location filename="../qml/components/OptionCard.qml" line="88"/>
         <source>Recommended</source>
         <translation type="unfinished"></translation>
     </message>
@@ -993,113 +1023,157 @@ Continue?</source>
 <context>
     <name>ProgressPage</name>
     <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="16"/>
-        <source>Mounting the drive…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="17"/>
-        <source>Writing test data…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="18"/>
-        <source>Verifying test data…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="19"/>
-        <source>Probing the drive…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="20"/>
-        <source>Fixing the drive…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="21"/>
-        <source>Unmounting…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="22"/>
-        <source>Removing test files…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="23"/>
-        <source>Preparing…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="29"/>
-        <source>This usually takes a few minutes but can take longer. Keep the drive plugged in. If a password prompt appears, enter your administrator password.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="32"/>
-        <source>Rewriting the partition table. Keep the drive plugged in.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="34"/>
-        <source>Filling free space with test files. You can keep using your computer.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="36"/>
-        <source>Reading every test file back to check it is intact.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="53"/>
-        <source>Step %1 of %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="99"/>
+        <location filename="../qml/pages/ProgressPage.qml" line="267"/>
         <source>elapsed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="152"/>
         <source>Speed</source>
-        <translation type="unfinished">速度</translation>
+        <translation type="obsolete">速度</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="157"/>
-        <source>Time left</source>
+        <location filename="../qml/pages/ProgressPage.qml" line="24"/>
+        <source>Rewrite the partition table</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="162"/>
-        <source>Elapsed</source>
+        <location filename="../qml/pages/ProgressPage.qml" line="26"/>
+        <source>Get the drive ready</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="186"/>
-        <source>This step can&apos;t be interrupted safely.</source>
+        <location filename="../qml/pages/ProgressPage.qml" line="27"/>
+        <source>Check the real capacity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="196"/>
-        <location filename="../qml/pages/ProgressPage.qml" line="206"/>
-        <source>Stop test</source>
+        <location filename="../qml/pages/ProgressPage.qml" line="28"/>
+        <source>Open the drive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="29"/>
+        <source>Write test files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="30"/>
+        <source>Read them back and check every byte</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="31"/>
+        <source>Clean up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="43"/>
+        <source>Keep the drive plugged in. This only takes a moment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="164"/>
+        <source>Done</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/ProgressPage.qml" line="204"/>
-        <source>Stop the test?</source>
+        <source>Fixing %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/ProgressPage.qml" line="205"/>
-        <source>The results so far will be discarded and test files will be removed.</source>
+        <source>Testing %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ProgressPage.qml" line="207"/>
+        <location filename="../qml/pages/ProgressPage.qml" line="216"/>
+        <source>Full test</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="216"/>
+        <source>you can keep using your computer meanwhile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="219"/>
+        <source>Quick probe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="219"/>
+        <source>keep the drive plugged in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="221"/>
+        <source>Making the drive use only its real capacity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="268"/>
+        <source>%1 left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="304"/>
+        <source>Read speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="304"/>
+        <source>Write speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="311"/>
+        <source>Elapsed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="317"/>
+        <source>Started</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="336"/>
+        <source>Show what F3 is doing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="337"/>
+        <source>Hide what F3 is doing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="355"/>
+        <source>Safe to stop at any time. Your files are kept and test files are removed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="356"/>
+        <source>This step can&apos;t be interrupted safely.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="366"/>
+        <location filename="../qml/pages/ProgressPage.qml" line="376"/>
+        <source>Stop test</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="374"/>
+        <source>Stop the test?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="375"/>
+        <source>Your files are kept and the test files written so far are removed. There won&apos;t be a result.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ProgressPage.qml" line="377"/>
         <source>Keep testing</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1107,12 +1181,12 @@ Continue?</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../backend/drivemodel.cpp" line="271"/>
+        <location filename="../backend/drivemodel.cpp" line="297"/>
         <source>SD card</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../backend/drivemodel.cpp" line="272"/>
+        <location filename="../backend/drivemodel.cpp" line="298"/>
         <source>USB drive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1120,212 +1194,209 @@ Continue?</source>
 <context>
     <name>ResultPage</name>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="39"/>
+        <location filename="../qml/pages/ResultPage.qml" line="49"/>
         <source>Test stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="40"/>
+        <location filename="../qml/pages/ResultPage.qml" line="50"/>
         <source>Drive fixed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="42"/>
-        <source>All data verified</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="42"/>
+        <location filename="../qml/pages/ResultPage.qml" line="51"/>
         <source>This drive is genuine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="44"/>
+        <location filename="../qml/pages/ResultPage.qml" line="52"/>
+        <source>All tested data verified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ResultPage.qml" line="54"/>
         <source>Data was lost</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="44"/>
-        <source>Counterfeit drive detected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="45"/>
+        <location filename="../qml/pages/ResultPage.qml" line="55"/>
         <source>This drive is damaged</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="46"/>
+        <location filename="../qml/pages/ResultPage.qml" line="56"/>
         <source>Test finished</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="50"/>
-        <source>No result was produced. Test files written so far have been removed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="52"/>
-        <source>The partition table now covers only the real %1. Create a new filesystem on the drive with your disk manager before using it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="56"/>
+        <location filename="../qml/pages/ResultPage.qml" line="66"/>
         <source>All %1 of test data was written and read back intact.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="57"/>
-        <source>%1 of the %2 written could not be read back correctly. The drive is fake or failing; don&apos;t trust it with important files.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="61"/>
-        <source>The drive&apos;s real capacity matches what it claims.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="63"/>
-        <source>It claims %1 but only %2 actually stores data. Files beyond that are silently lost.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="66"/>
-        <source>f3probe could not use the drive reliably. It may be failing.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="72"/>
+        <location filename="../qml/pages/ResultPage.qml" line="95"/>
         <source>Fix this drive?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="73"/>
-        <source>f3fix will rewrite the partition table so only the real %1 is used. &lt;b&gt;The existing partition and all files on it will be lost.&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="76"/>
-        <source>Fix drive</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="138"/>
+        <location filename="../qml/pages/ResultPage.qml" line="244"/>
         <source>%1 · %2 · finished in %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="140"/>
+        <location filename="../qml/pages/ResultPage.qml" line="246"/>
         <source>Full test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="140"/>
-        <source>Fix</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResultPage.qml" line="140"/>
+        <location filename="../qml/pages/ResultPage.qml" line="246"/>
         <source>Quick probe</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="167"/>
-        <source>Verified %1</source>
+        <location filename="../qml/pages/ResultPage.qml" line="54"/>
+        <source>This drive is fake</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="168"/>
-        <source>Real capacity %1</source>
+        <location filename="../qml/pages/ResultPage.qml" line="60"/>
+        <source>Your files are kept and the test files were removed. There is no result.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="170"/>
-        <source>Lost %1</source>
+        <location filename="../qml/pages/ResultPage.qml" line="62"/>
+        <source>It now shows its real size, %1. Format it with your disk manager before you use it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="171"/>
-        <source>Missing %1</source>
+        <location filename="../qml/pages/ResultPage.qml" line="70"/>
+        <source>All %1 of test data was written and read back intact. The other %2 of the drive wasn&apos;t tested, so it isn&apos;t confirmed genuine.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="181"/>
-        <source>Claimed size</source>
+        <location filename="../qml/pages/ResultPage.qml" line="72"/>
+        <source>All %1 of test data was written and read back intact. The rest of the drive wasn&apos;t tested.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="184"/>
-        <source>Real size</source>
+        <location filename="../qml/pages/ResultPage.qml" line="74"/>
+        <source>%1 of the %2 written didn&apos;t read back correctly. Don&apos;t trust it with important files.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="187"/>
-        <source>Block size</source>
+        <location filename="../qml/pages/ResultPage.qml" line="78"/>
+        <source>It really holds the %1 it claims.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="188"/>
-        <source>Probe time</source>
+        <location filename="../qml/pages/ResultPage.qml" line="80"/>
+        <source>It says it holds %1, but only %2 really stores data. Anything saved past that is silently lost.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="191"/>
-        <source>Data OK</source>
+        <location filename="../qml/pages/ResultPage.qml" line="83"/>
+        <source>The drive didn&apos;t respond reliably. It may be failing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="194"/>
-        <source>Data lost</source>
+        <location filename="../qml/pages/ResultPage.qml" line="96"/>
+        <source>The drive will be set to its real size, %1. &lt;b&gt;Everything on it will be erased.&lt;/b&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="197"/>
-        <source>Write speed</source>
+        <location filename="../qml/pages/ResultPage.qml" line="99"/>
+        <source>Erase and fix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="198"/>
-        <source>Read speed</source>
+        <location filename="../qml/pages/ResultPage.qml" line="246"/>
+        <source>Drive fix</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="205"/>
-        <source>Fake type: %1</source>
+        <location filename="../qml/pages/ResultPage.qml" line="278"/>
+        <source>Written</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="207"/>
-        <source>You can fix the drive so it only uses its real capacity. This erases the drive.</source>
+        <location filename="../qml/pages/ResultPage.qml" line="278"/>
+        <source>It claims</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="208"/>
-        <source>Install f3fix to repair the partition table so the drive only uses its real capacity.</source>
+        <location filename="../qml/pages/ResultPage.qml" line="280"/>
+        <source>Read back intact</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="230"/>
+        <location filename="../qml/pages/ResultPage.qml" line="280"/>
+        <source>It really has</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ResultPage.qml" line="282"/>
+        <source>%1 lost</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ResultPage.qml" line="283"/>
+        <source>%1 missing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ResultPage.qml" line="288"/>
+        <source>Write speed %1  ·  Read speed %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ResultPage.qml" line="301"/>
+        <source>What you can do</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ResultPage.qml" line="315"/>
+        <source>Ask for a refund</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ResultPage.qml" line="316"/>
+        <source>Copy the report and send it to the seller as proof.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ResultPage.qml" line="317"/>
+        <location filename="../qml/pages/ResultPage.qml" line="352"/>
         <source>Copied</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="230"/>
+        <location filename="../qml/pages/ResultPage.qml" line="317"/>
+        <location filename="../qml/pages/ResultPage.qml" line="352"/>
         <source>Copy report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="241"/>
+        <location filename="../qml/pages/ResultPage.qml" line="324"/>
+        <source>Make it safe to use</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ResultPage.qml" line="325"/>
+        <source>Shrink it to its real %1 so it stops losing files. This erases the drive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ResultPage.qml" line="327"/>
         <source>Fix drive…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="248"/>
+        <location filename="../qml/pages/ResultPage.qml" line="359"/>
         <source>Try again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResultPage.qml" line="252"/>
+        <location filename="../qml/pages/ResultPage.qml" line="363"/>
         <source>Test another drive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1356,23 +1427,8 @@ Continue?</source>
 <context>
     <name>TestPage</name>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="34"/>
-        <source>f3probe is not installed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/TestPage.qml" line="35"/>
-        <source>Not available for folders. Pick a drive to use the quick probe.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="36"/>
-        <source>f3probe only supports USB drives.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="37"/>
-        <source>Requires your administrator password.</source>
+        <source>f3probe is not installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1381,148 +1437,190 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="42"/>
+        <location filename="../qml/pages/TestPage.qml" line="41"/>
         <source>The drive is read-only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="44"/>
-        <source>The drive has no supported filesystem. Format it first, or use the quick probe.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="66"/>
+        <location filename="../qml/pages/TestPage.qml" line="61"/>
         <source>Erase this drive?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="67"/>
+        <location filename="../qml/pages/TestPage.qml" line="62"/>
         <source>Destructive mode does not restore the blocks it writes. &lt;b&gt;All data on %1 will be permanently lost.&lt;/b&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="70"/>
+        <location filename="../qml/pages/TestPage.qml" line="65"/>
         <source>Erase and probe</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="86"/>
-        <source>Choose a test</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="101"/>
-        <source>%1 · %2 · %3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="119"/>
+        <location filename="../qml/pages/TestPage.qml" line="139"/>
         <source>Quick probe</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="120"/>
-        <source>Usually 1–15 minutes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="121"/>
-        <source>Writes and reads sample blocks directly on the device to detect fake capacity. Data is restored afterwards.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="134"/>
+        <location filename="../qml/pages/TestPage.qml" line="159"/>
         <source>Full test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="135"/>
-        <source>Can take hours on large drives</source>
+        <location filename="../qml/pages/TestPage.qml" line="36"/>
+        <source>The quick probe only works with USB drives.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="136"/>
-        <source>Fills all free space with test files, then verifies every byte. Also measures real read and write speed. Existing files are kept.</source>
+        <location filename="../qml/pages/TestPage.qml" line="43"/>
+        <source>The drive has no filesystem to write test files to. Use the quick probe, or format it first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="156"/>
-        <source>Options</source>
+        <location filename="../qml/pages/TestPage.qml" line="105"/>
+        <source>How thorough should the test be?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="171"/>
+        <location filename="../qml/pages/TestPage.qml" line="120"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="140"/>
+        <source>About 1–15 mins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="141"/>
+        <source>Checks whether the drive really holds as much as it claims. The best first test.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="144"/>
+        <source>Erases the drive (destructive mode)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="145"/>
+        <location filename="../qml/pages/TestPage.qml" line="163"/>
+        <source>Files on the drive are kept</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="146"/>
+        <source>Asks for your password</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="160"/>
+        <source>Can take hours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="161"/>
+        <source>Fills the free space and reads every byte back. Also measures real speed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="164"/>
+        <source>No password needed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="196"/>
+        <location filename="../qml/pages/TestPage.qml" line="211"/>
+        <source>More options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="217"/>
+        <source>Less memory, destructive mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="218"/>
+        <source>Reuse test files, keep test files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="239"/>
         <source>Use less memory</source>
         <translation type="unfinished">使用更少的内存</translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="172"/>
+        <location filename="../qml/pages/TestPage.qml" line="240"/>
         <source>Slower, for computers with little free RAM.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="179"/>
+        <location filename="../qml/pages/TestPage.qml" line="246"/>
         <source>Destructive mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="180"/>
+        <location filename="../qml/pages/TestPage.qml" line="247"/>
         <source>Faster and uses less memory, but erases all data on the drive.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="186"/>
+        <location filename="../qml/pages/TestPage.qml" line="253"/>
         <source>Use test files already on the drive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="187"/>
-        <source>Skip writing and only verify files left by an earlier full test.</source>
+        <location filename="../qml/pages/TestPage.qml" line="254"/>
+        <source>Skip writing and only check files left by an earlier full test.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="193"/>
+        <location filename="../qml/pages/TestPage.qml" line="261"/>
+        <source>Leave the .h2w files in place so the drive can be checked again later.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="271"/>
+        <source>Everything on this drive will be erased</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="272"/>
+        <source>Keep the drive plugged in until it&apos;s done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="274"/>
+        <source>Destructive mode doesn&apos;t put back what it overwrites. Copy anything important off first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="276"/>
+        <source>It&apos;s unmounted before the probe starts. A fake drive can already have damaged files on it, so copy anything important off first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="278"/>
+        <source>A fake drive can already have damaged files on it. Copy anything important off first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="296"/>
+        <source>Start quick probe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="296"/>
+        <source>Start full test</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/TestPage.qml" line="260"/>
         <source>Keep test files on the drive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/TestPage.qml" line="194"/>
-        <source>Leave the .h2w files in place so the drive can be verified again later.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="203"/>
-        <source>All data on this drive will be erased</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="204"/>
-        <source>Back up important files first</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="207"/>
-        <source>The drive will be unmounted before probing. Don&apos;t unplug it until the test finishes.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="208"/>
-        <source>Don&apos;t unplug the drive until the test finishes.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="209"/>
-        <source>The full test only uses free space, but a faulty drive can still corrupt existing files.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="219"/>
+        <location filename="../qml/pages/TestPage.qml" line="291"/>
         <source>Back</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TestPage.qml" line="224"/>
-        <source>Start test</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

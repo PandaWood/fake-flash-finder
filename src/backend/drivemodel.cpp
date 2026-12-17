@@ -115,7 +115,19 @@ bool isCandidate(const QJsonObject &o)
     return jsonBool(o.value(QStringLiteral("rm")));
 }
 
+QStringList lsblkArgs()
+{
+    return {QStringLiteral("-J"), QStringLiteral("-b"),
+            QStringLiteral("-o"), kLsblkColumns.join(QLatin1Char(','))};
+}
+
 } // namespace
+
+bool sameHardware(const Drive &a, const Drive &b)
+{
+    return a.path == b.path && a.vendor == b.vendor && a.model == b.model
+           && a.serial == b.serial && a.sizeBytes == b.sizeBytes;
+}
 
 DriveModel::DriveModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -235,8 +247,22 @@ void DriveModel::refresh()
             proc->deleteLater();
         }
     });
-    proc->start(program, {QStringLiteral("-J"), QStringLiteral("-b"),
-                          QStringLiteral("-o"), kLsblkColumns.join(QLatin1Char(','))});
+    proc->start(program, lsblkArgs());
+}
+
+std::optional<Drive> DriveModel::lookup(const QString &path)
+{
+    const QString program = lsblkProgram();
+    if (program.isEmpty() || path.isEmpty())
+        return std::nullopt;
+    QProcess proc;
+    proc.start(program, lsblkArgs());
+    if (!proc.waitForFinished(5000) || proc.exitStatus() != QProcess::NormalExit || proc.exitCode() != 0)
+        return std::nullopt;
+    for (const Drive &d : parseLsblk(proc.readAllStandardOutput()))
+        if (d.path == path)
+            return d;
+    return std::nullopt;
 }
 
 QList<Drive> DriveModel::parseLsblk(const QByteArray &json)

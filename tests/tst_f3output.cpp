@@ -111,6 +111,16 @@ private slots:
         QCOMPARE(parseVersion(QStringLiteral("nothing")), 0.0);
     }
 
+    void testFileNames()
+    {
+        QVERIFY(isTestFileName(QStringLiteral("1.h2w")));
+        QVERIFY(isTestFileName(QStringLiteral("123.h2w")));
+        QVERIFY(!isTestFileName(QStringLiteral("notes.h2w")));
+        QVERIFY(!isTestFileName(QStringLiteral("1.h2w.bak")));
+        QVERIFY(!isTestFileName(QStringLiteral(".h2w")));
+        QVERIFY(!isTestFileName(QStringLiteral("1a.h2w")));
+    }
+
     void lsblkFiltersInternalDisks()
     {
         QFile f(QStringLiteral(FIXTURE_DIR "/lsblk-mixed.json"));

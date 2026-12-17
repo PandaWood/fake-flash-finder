@@ -50,11 +50,9 @@ Item {
                 destructiveDialog.open();
                 return;
             }
-            page.controller.startProbe(page.drive.path, page.drive.mountedPartitions,
-                                       minMemory.checked, false);
+            page.controller.startProbe(page.drive, minMemory.checked, false);
         } else {
-            page.controller.startFullTest(page.drive.volumePath, page.drive.volumeMountPoint,
-                                          useCached.checked, keepFiles.checked);
+            page.controller.startFullTest(page.drive, useCached.checked, keepFiles.checked);
         }
     }
 
@@ -67,8 +65,7 @@ Item {
         confirmText: qsTr("Erase and probe")
         danger: true
         destructive: true
-        onAccepted: page.controller.startProbe(page.drive.path, page.drive.mountedPartitions,
-                                               minMemory.checked, true)
+        onAccepted: page.controller.startProbe(page.drive, minMemory.checked, true)
     }
 
     ColumnLayout {
