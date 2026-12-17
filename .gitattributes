@@ -1,0 +1,2 @@
+# Qt Linguist translation sources, not TypeScript.
+*.ts linguist-language=XML
