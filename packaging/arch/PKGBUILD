@@ -1,7 +1,7 @@
 # Maintainer: Peter van der Woude <pandawoude@gmail.com>
 
 pkgname=fake-flash-finder
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Check whether a USB drive or memory card is fake'
 arch=('x86_64')
