@@ -2,7 +2,10 @@
 
 # Fake Flash Finder
 
-![Fake Flash Finder: choosing a drive to test](./img/1-drive.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./img/1-drive-dark.png">
+  <img src="./img/1-drive.png" alt="Fake Flash Finder: choosing a drive to test">
+</picture>
 
 ## Install
 
@@ -26,9 +29,18 @@ Plug the drive in, pick it from the list, and the app will test the drive and te
 
 <table>
   <tr>
-    <td><img src="./img/2-test.png" width="260" alt="Step 2: choose a quick probe or full test"></td>
-    <td><img src="./img/3-run.png" width="260" alt="Step 3: the drive being tested"></td>
-    <td><img src="./img/4-result.png" width="260" alt="Step 4: the result, here a fake drive ☹️"></td>
+    <td><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./img/2-test-dark.png">
+      <img src="./img/2-test.png" width="260" alt="Step 2: choose a quick probe or full test">
+    </picture></td>
+    <td><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./img/3-run-dark.png">
+      <img src="./img/3-run.png" width="260" alt="Step 3: the drive being tested">
+    </picture></td>
+    <td><picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./img/4-result-dark.png">
+      <img src="./img/4-result.png" width="260" alt="Step 4: the result, here a fake drive ☹️">
+    </picture></td>
   </tr>
   <tr>
     <td align="center">2. Choose a test</td>
