@@ -1,0 +1,8 @@
+{
+  // Qt Linguist translation sources are XML, not TypeScript.
+  "files.associations": {
+    "**/translations/*.ts": "xml"
+  },
+  // Written by CMake; lets the C/C++ extension find Qt's headers.
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json"
+}

@@ -1,0 +1,7 @@
+// Zed project settings.
+{
+  // Qt Linguist translation sources are XML, not TypeScript.
+  "file_types": {
+    "XML": ["**/translations/*.ts"]
+  }
+}
